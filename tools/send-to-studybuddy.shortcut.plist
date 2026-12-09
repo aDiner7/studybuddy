@@ -10,7 +10,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>4873269C-5F13-41F1-90BC-FFBF5D4E0419</string>
+				<string>D7604DED-86AF-4DBE-A386-07605C64465C</string>
 				<key>WFTextActionText</key>
 				<string></string>
 			</dict>
@@ -21,7 +21,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B766DD63-C98A-41D4-8514-CB901F82D677</string>
+				<string>766B8B03-2EA8-40D3-8EFB-0E73D4C55806</string>
 			</dict>
 		</dict>
 		<dict>
@@ -30,7 +30,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>50E4CE58-BD8D-4310-B5CD-9B62C5EADEB6</string>
+				<string>17AD33F5-A8F0-4539-91C4-4E12CDC3689B</string>
 				<key>WFHTTPBodyType</key>
 				<string>JSON</string>
 				<key>WFHTTPHeaders</key>
@@ -63,7 +63,7 @@
 												<key>OutputName</key>
 												<string>Text</string>
 												<key>OutputUUID</key>
-												<string>4873269C-5F13-41F1-90BC-FFBF5D4E0419</string>
+												<string>D7604DED-86AF-4DBE-A386-07605C64465C</string>
 												<key>Type</key>
 												<string>ActionOutput</string>
 											</dict>
@@ -112,7 +112,7 @@
 												<key>OutputName</key>
 												<string>Clipboard</string>
 												<key>OutputUUID</key>
-												<string>B766DD63-C98A-41D4-8514-CB901F82D677</string>
+												<string>766B8B03-2EA8-40D3-8EFB-0E73D4C55806</string>
 												<key>Type</key>
 												<string>ActionOutput</string>
 											</dict>
@@ -130,7 +130,7 @@
 					<string>WFDictionaryFieldValue</string>
 				</dict>
 				<key>WFURL</key>
-				<string>https://studybuddy-school.fly.dev/helper/lecture</string>
+				<string>https://app.studybuddy.example/helper/lecture</string>
 			</dict>
 		</dict>
 		<dict>
@@ -139,7 +139,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B59BEACC-1BE8-4919-A9E3-8426BD39BACF</string>
+				<string>F1743AB7-5392-4875-80C0-89FCC3FCDA7B</string>
 				<key>WFDictionaryKey</key>
 				<string>choices</string>
 				<key>WFGetDictionaryValueType</key>
@@ -151,7 +151,7 @@
 						<key>OutputName</key>
 						<string>Contents of URL</string>
 						<key>OutputUUID</key>
-						<string>50E4CE58-BD8D-4310-B5CD-9B62C5EADEB6</string>
+						<string>17AD33F5-A8F0-4539-91C4-4E12CDC3689B</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -166,7 +166,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B5E8295B-39BD-4D53-86E8-C4B1A5C653E2</string>
+				<string>65973B16-CCF2-4CFB-B32D-8B3A31367D94</string>
 				<key>WFCondition</key>
 				<integer>100</integer>
 				<key>WFControlFlowMode</key>
@@ -182,7 +182,7 @@
 							<key>OutputName</key>
 							<string>Dictionary Value</string>
 							<key>OutputUUID</key>
-							<string>B59BEACC-1BE8-4919-A9E3-8426BD39BACF</string>
+							<string>F1743AB7-5392-4875-80C0-89FCC3FCDA7B</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 						</dict>
@@ -198,7 +198,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>35E6B39C-9885-4EDC-ABA2-9FDABEC401F8</string>
+				<string>C3C46E1B-3F15-4909-A73B-4BAC67D895D2</string>
 				<key>WFChooseFromListActionPrompt</key>
 				<string>Which class was it?</string>
 				<key>WFInput</key>
@@ -208,7 +208,7 @@
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>B59BEACC-1BE8-4919-A9E3-8426BD39BACF</string>
+						<string>F1743AB7-5392-4875-80C0-89FCC3FCDA7B</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -223,7 +223,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>6D5B0EF2-04AF-4339-B4AE-5BF4815FCB10</string>
+				<string>3A2F19B7-EF07-4CBB-8452-F1D38B8AB224</string>
 				<key>WFHTTPBodyType</key>
 				<string>JSON</string>
 				<key>WFHTTPHeaders</key>
@@ -256,7 +256,7 @@
 												<key>OutputName</key>
 												<string>Text</string>
 												<key>OutputUUID</key>
-												<string>4873269C-5F13-41F1-90BC-FFBF5D4E0419</string>
+												<string>D7604DED-86AF-4DBE-A386-07605C64465C</string>
 												<key>Type</key>
 												<string>ActionOutput</string>
 											</dict>
@@ -305,7 +305,7 @@
 												<key>OutputName</key>
 												<string>Clipboard</string>
 												<key>OutputUUID</key>
-												<string>B766DD63-C98A-41D4-8514-CB901F82D677</string>
+												<string>766B8B03-2EA8-40D3-8EFB-0E73D4C55806</string>
 												<key>Type</key>
 												<string>ActionOutput</string>
 											</dict>
@@ -341,7 +341,7 @@
 												<key>OutputName</key>
 												<string>Chosen Item</string>
 												<key>OutputUUID</key>
-												<string>35E6B39C-9885-4EDC-ABA2-9FDABEC401F8</string>
+												<string>C3C46E1B-3F15-4909-A73B-4BAC67D895D2</string>
 												<key>Type</key>
 												<string>ActionOutput</string>
 											</dict>
@@ -359,7 +359,7 @@
 					<string>WFDictionaryFieldValue</string>
 				</dict>
 				<key>WFURL</key>
-				<string>https://studybuddy-school.fly.dev/helper/lecture</string>
+				<string>https://app.studybuddy.example/helper/lecture</string>
 			</dict>
 		</dict>
 		<dict>
@@ -368,7 +368,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>3ACC8259-26BF-4A78-BF07-AF625712993B</string>
+				<string>B2FB91C8-943F-43F5-987E-E6243CBC6CD3</string>
 				<key>WFDictionaryKey</key>
 				<string>message</string>
 				<key>WFGetDictionaryValueType</key>
@@ -380,7 +380,7 @@
 						<key>OutputName</key>
 						<string>Contents of URL</string>
 						<key>OutputUUID</key>
-						<string>6D5B0EF2-04AF-4339-B4AE-5BF4815FCB10</string>
+						<string>3A2F19B7-EF07-4CBB-8452-F1D38B8AB224</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -405,7 +405,7 @@
 								<key>OutputName</key>
 								<string>Dictionary Value</string>
 								<key>OutputUUID</key>
-								<string>3ACC8259-26BF-4A78-BF07-AF625712993B</string>
+								<string>B2FB91C8-943F-43F5-987E-E6243CBC6CD3</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -426,7 +426,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B5E8295B-39BD-4D53-86E8-C4B1A5C653E2</string>
+				<string>65973B16-CCF2-4CFB-B32D-8B3A31367D94</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -437,7 +437,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>5DE2B8E1-0517-4721-9540-AE494EE535AD</string>
+				<string>44379E87-E14A-4700-BE2A-5714EAD85AC1</string>
 				<key>WFDictionaryKey</key>
 				<string>message</string>
 				<key>WFGetDictionaryValueType</key>
@@ -449,7 +449,7 @@
 						<key>OutputName</key>
 						<string>Contents of URL</string>
 						<key>OutputUUID</key>
-						<string>50E4CE58-BD8D-4310-B5CD-9B62C5EADEB6</string>
+						<string>17AD33F5-A8F0-4539-91C4-4E12CDC3689B</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -474,7 +474,7 @@
 								<key>OutputName</key>
 								<string>Dictionary Value</string>
 								<key>OutputUUID</key>
-								<string>5DE2B8E1-0517-4721-9540-AE494EE535AD</string>
+								<string>44379E87-E14A-4700-BE2A-5714EAD85AC1</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -493,9 +493,9 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B5E8295B-39BD-4D53-86E8-C4B1A5C653E2</string>
+				<string>65973B16-CCF2-4CFB-B32D-8B3A31367D94</string>
 				<key>UUID</key>
-				<string>DA8C0E35-18FB-453E-967A-89E6CADFEA4D</string>
+				<string>162D29BB-A1D9-4675-9598-F38A7BA664DB</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 			</dict>

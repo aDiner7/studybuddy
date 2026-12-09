@@ -256,9 +256,11 @@ status, and only one If exists.
   `GroupingIdentifier`) and the import question (`ParameterKey`, `Category`
   "Parameter", `ActionIndex`, `Text`, `DefaultValue`).
 
-Rebuild, from the repo root (fresh UUIDs each run):
+Rebuild, from the repo root (fresh UUIDs each run). The shortcut posts to
+`$STUDYBUDDY_BASE_URL/helper/lecture`, so rebuild it for your own server; the
+file in the repository points at the `app.studybuddy.example` placeholder:
 
-    .venv/bin/python tools/make-send-to-studybuddy.py
+    STUDYBUDDY_BASE_URL=https://your.host .venv/bin/python tools/make-send-to-studybuddy.py
     plutil -convert binary1 -o /tmp/stc.shortcut tools/send-to-studybuddy.shortcut.plist
     shortcuts sign -m anyone -i /tmp/stc.shortcut -o src/studybuddy_server/static/send-to-studybuddy.shortcut
 

@@ -93,7 +93,7 @@ def branded(row: dict) -> bool:
 # cut with, the student's words (Codex, train 75).
 MARK = (Path(__file__).parent / "static" / "studybuddy-wordmark.png").read_bytes()
 MARK_NAME = "studybuddy-mark.png"
-MARK_SIZE = (72, 26)                  # points: an inch wide, at the picture's 350 x 127
+MARK_SIZE = (126, 26)                 # points: 26 high as before, at the picture's 615 x 127 (StudyBuddy, 2026-12-09)
 _MARKED = re.compile(r"\A[ \t\ufeff\ufffc\u200b]*\r?\n")       # the picture's own line, as a Doc exports it
 
 

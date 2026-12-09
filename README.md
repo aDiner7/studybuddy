@@ -13,8 +13,9 @@ December 2026 ([decision](decisions/2026-12-09-coast-shuts-down-and-is-published
 This repository is its source, published so anyone can read exactly what it
 did with a student's Canvas account, read its design decisions whole, or run
 it themselves. `app.studybuddy.example` throughout stands for your own host:
-set `STUDYBUDDY_BASE_URL` to it, and replace it in `extensions/canvas/`
-(`manifest.json`, `background.js`, `popup.js`), which has the host written in.
+set `STUDYBUDDY_BASE_URL` to it, run
+`python scripts/set_extension_host.py https://your.host` for the Chrome
+extension, and rebuild the phone shortcut as `tools/README.md` says.
 
 **Objective: minimise `hours_spent_on_school` subject to `grade >= target + buffer`.**
 Not maximise grade, and *not* maximise `grade / hours` — that ratio prefers 50%

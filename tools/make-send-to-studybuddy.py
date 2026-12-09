@@ -1,9 +1,11 @@
 """Writes tools/send-to-studybuddy.shortcut.plist. Every serialisation copies a
 real one: Apple's Gallery.bundle (.wflow) or Cherri's generator/test plist."""
-import plistlib, uuid
+import os, plistlib, uuid
 from pathlib import Path
 
-URL = "https://studybuddy-school.fly.dev/helper/lecture"
+# Your server, as STUDYBUDDY_BASE_URL says (the placeholder otherwise): the shortcut posts there.
+BASE = os.environ.get("STUDYBUDDY_BASE_URL", "https://app.studybuddy.example").rstrip("/")
+URL = BASE + "/helper/lecture"
 U = lambda: str(uuid.uuid4()).upper()                      # noqa: E731
 T, C, R1, L, P, R2, M2, M1, G, E = (U() for _ in range(10))
 A = "is.workflow.actions."
