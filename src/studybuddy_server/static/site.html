@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>StudyBuddy: your Canvas in Muse, ChatGPT or Claude</title>
+<meta name="description" content="StudyBuddy brings your Canvas classes, deadlines and rubrics into Muse, ChatGPT or Claude, so your AI keeps you up to date and helps {{trigger}}, from schoolwork to internship applications.">
+<meta name="theme-color" content="#FFFFFF">
+{{HEAD}}
+<link rel="preload" href="{{FONT_DISPLAY}}" as="font" type="font/woff2" crossorigin>
+{{LANDING_BOOT}}
+{{LANDING_CSS}}
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="StudyBuddy home"><svg viewBox="0 0 26 26" fill="none"><path d="M2 15c3.5 0 3.5-5 7-5s3.5 5 7 5 3.5-5 7-5" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"/></svg>StudyBuddy</a>
+    <nav class="nav-links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <div class="nav-cta"><a class="in" href="/auth/google">Sign in</a><a class="btn btn-light" href="/canvas/ext/start">Add StudyBuddy to Chrome</a></div>
+  </div>
+</header>
+
+<section class="gh st-hero" id="top" aria-labelledby="hero-h1">
+  <div class="st-copy">
+    <h1 id="hero-h1">StudyBuddy <span class="ser">through college</span></h1>
+    <p class="st-sub">Use AI the way 4.0 students do.</p>
+    <p class="hc-needs onphone">StudyBuddy is a Chrome extension, so set it up on a computer with Chrome. If your school uses Canvas, it's free to try.</p>
+  </div>
+  <!-- The hero (Ari, 2026-11-24): Claude's look from the launch film, one chat that keeps going, and the cards
+       around the phone act out each answer. The chat's lines live in landing.js (HERO_CHAT); the first stands here. -->
+  <div class="hc-stage" id="ar-stage">
+    <div class="hc-cards" id="hc-cards" aria-hidden="true">
+      <div class="hc-card hc-canvas hc-l" data-step="0"><p class="hc-k">Canvas · ECO 1010 syllabus</p><p class="hc-row"><b>Problem sets</b><span class="hc-hl">20%</span></p><p class="hc-row"><b>Midterm · Oct 21</b><span class="hc-hl">25%</span></p><p class="hc-row"><b>Final · Dec 12</b><span class="hc-hl">35%</span></p></div>
+      <div class="hc-card hc-gcal hc-r" data-step="0"><p class="hc-k">Google Calendar · Tuesday</p><p class="hc-blk">9:00 ECO 1010 lecture</p><p class="hc-blk hc-study">10:30 Study · PHY set 6</p><p class="hc-blk">1:00 PHY 1021 lab</p></div>
+      <div class="hc-card hc-memo hc-l" data-step="1"><p class="hc-k">Drive · Monday's transcript</p><p class="hc-t">ECO 1010 · lecture 9</p><div class="hc-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="hc-m"><span class="hc-hl">Market structures, MR = MC</span></p></div>
+      <div class="hc-card hc-studybuddy hc-r" data-step="1"><p class="hc-k">Notes · ECO lecture 9</p><p class="hc-t"><span class="hc-hl">8 flashcards</span> ready</p><p class="hc-m">Monopoly sets MR = MC, then prices off demand.</p></div>
+      <div class="hc-card hc-canvas hc-l" data-step="2"><p class="hc-k">Canvas · announcements</p><p class="hc-t">PHY lab moved to <span class="hc-hl">Thursday</span></p><p class="hc-m">Prof. Kim · 2 hours ago</p></div>
+      <div class="hc-card hc-canvas hc-r" data-step="2"><p class="hc-k">Canvas · grades</p><p class="hc-row"><b>ECO problem set 5</b><span class="hc-hl">18/20</span></p><p class="hc-row"><b>PHY quiz 4</b><span>9/10</span></p></div>
+      <div class="hc-card hc-canvas hc-l" data-step="3"><p class="hc-k">Canvas · ECO 1010</p><p class="hc-row"><b>Final covers</b><span class="hc-hl">ch. 4-7</span></p><p class="hc-row"><b>Format</b><span class="hc-hl">20 multiple choice</span></p></div>
+      <div class="hc-card hc-pdf hc-r" data-step="3"><p class="hc-k">Mock exam · ECO 1010 final</p><p class="hc-q"><b>1.</b><i></i><em>Lecture 9</em></p><p class="hc-q"><b>2.</b><i></i><em>Your weak spot</em></p><p class="hc-q"><b>3.</b><i></i><em>Canvas slides</em></p></div>
+      <div class="hc-card hc-board hc-l" data-step="4"><p class="hc-k">Job boards · 38 new postings</p><p class="hc-row"><b>Data Analyst · Northwind</b><span class="hc-ok">Fits</span></p><p class="hc-row"><b>Data Science · Halcyon</b><span class="hc-ok">Fits</span></p><p class="hc-row"><b>SWE · Acme</b><span>Needs Java</span></p></div>
+      <div class="hc-card hc-drive hc-r" data-step="4"><p class="hc-k">Resume · Northwind version</p><p class="hc-blk hc-study">Stats project: sales forecast</p><p class="hc-blk">Barista, Blue Bottle</p><p class="hc-m"><span class="hc-hl">Stats project moved to the top</span></p></div>
+      <div class="hc-card hc-gh hc-l" data-step="5"><p class="hc-k">Greenhouse · Northwind</p><p class="hc-f"><small>Resume</small>Northwind version.pdf</p><p class="hc-f"><small>Why Northwind?</small>Your forecasting work…</p><p class="hc-btn">You press Submit</p></div>
+      <div class="hc-card hc-pdf hc-r" data-step="5"><p class="hc-k">Before you send</p><p class="hc-row"><b>Resume tailored</b><span class="hc-ok">Done</span></p><p class="hc-row"><b>Form filled</b><span class="hc-ok">Done</span></p><p class="hc-row"><b>Submit</b><span class="hc-hl">You</span></p></div>
+    </div>
+    <div class="hc-phone">
+      <div class="hc-island" aria-hidden="true"></div>
+      <div class="hc-head"><b id="ar-app">Claude</b><em>Example</em></div>
+      <div class="hc-chat" id="hc-chat"><div class="hc-thread" id="ar-swap">
+        <div class="hc-me">Plan my week</div>
+        <p class="hc-via">Read your Canvas through StudyBuddy</p>
+        <div class="hc-ai"><b>4 things due.</b> PHY problem set 6 Wed, WRI draft 2 Thu, ECO quiz Fri. I put study time in Tuesday's gap before your lab.</div>
+      </div></div>
+      <div class="hc-compose" aria-hidden="true"><span class="hc-field" id="hc-field">Reply to Claude…</span><span class="hc-send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+    <button class="ar-pause" id="ar-pause" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Pause previews</span></button>
+  </div>
+  <!-- Below the phone (Ari, 2026-11-27): the hero says one line; what StudyBuddy does and where it runs follow here. -->
+  <div class="st-copy">
+    <p class="st-sub">{{claim:canvas_context}}, and your AI finds internships that fit you, {{trigger}}.</p>
+    <p class="hc-works">Connects to <span class="hc-chat-claude">Claude</span><i>, </i><span class="hc-chat-gpt">ChatGPT</span><i> or </i><span class="hc-chat-muse">Muse</span></p>
+    <p class="hc-needs">A Chrome extension: set it up in Chrome on a Mac or PC. Free to try if your school uses Canvas. Then use it in your chat anywhere, phone included.</p>
+  </div>
+</section>
+
+<section class="st-ww" id="with" aria-labelledby="ww-title">
+  <div class="lx-wrap">
+    <h2 id="ww-title">StudyBuddy makes studying <mark>so efficient.</mark></h2>
+    <div class="st-ww-cols">
+      <div class="st-ww-col st-ww-off">
+        <h3>Without StudyBuddy</h3>
+        <ul>
+          <li>You reread your notes for hours. It feels productive and barely sticks.</li>
+          <li>You cram the night before and forget it by next week.</li>
+          <li>Internship applications eat your weekends.</li>
+        </ul>
+      </div>
+      <div class="st-ww-col st-ww-on">
+        <h3>With StudyBuddy</h3>
+        <ul>
+          <li>Ask your AI to quiz you on your own lectures, the method that actually sticks.</li>
+          <li>A plan spaced out to exam day, so you learn it once.</li>
+          <li>Ask for internships that fit you, applications ready to send. Your weekends stay yours.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="st-chats" id="how" aria-labelledby="how-title">
+  <div class="lx-wrap">
+    <h2 id="how-title">Set up in <mark>three steps.</mark></h2>
+    <ol class="st-steps">
+      <li><h3>Connect Canvas</h3><p>In Chrome on a Mac or PC, add StudyBuddy to Chrome and sign in with Google.</p></li>
+      <li><h3>Add StudyBuddy to your chat</h3><p>Paste one link into Muse, ChatGPT or Claude.</p></li>
+      <li><h3>Ask</h3><p>Your chat already knows your classes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec price-sec" id="pricing">
+  <div class="wrap">
+    <div class="intro c"><h2>Try it on <span class="ser">your classes.</span></h2></div>
+    <div class="plan">
+      <div class="nm">StudyBuddy Student</div>
+      <div class="amt">Free</div>
+      <ul><li>Your Canvas as context in Muse, ChatGPT or Claude</li><li>What's due and what changed, {{trigger}}</li><li>Internships that fit your major, with applications to send</li></ul>
+      <a class="btn btn-light" href="/canvas/ext/start">Add StudyBuddy to Chrome <span class="arr">→</span></a>
+      <p class="fine">Bring the chat you have. Muse is free to sign up for.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="faq-side"><h2>Good questions.</h2><p class="faq-ask">Something else? Email <a href="mailto:support@app.studybuddy.example">support@app.studybuddy.example</a> and a person answers.</p></div>
+    <div>
+      <details open><summary>Which AI does it work with?</summary><p>Claude, ChatGPT and Muse, on their free plans. Pick the one you already use, and switch any time.</p></details>
+      <details><summary>Will it work with my school?</summary><p>If your school uses Canvas, yes. StudyBuddy is a Chrome extension, so set it up on a computer with Chrome, not a phone or Safari. School-managed computers might block extensions.</p></details>
+      <details><summary>Does it apply to internships for me?</summary><p>{{claim:ai_finds}} You review and send everything yourself.</p></details>
+      <details><summary>Is this cheating?</summary><p>StudyBuddy helps you understand your classes, plan your week and keep up. Your instructor's AI rules still apply.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a class="logo" href="/">StudyBuddy</a><nav aria-label="Footer"><a href="/how-it-works">How it works</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:support@app.studybuddy.example">support@app.studybuddy.example</a></nav></div></footer>
+
+{{LANDING_JS}}
+</body>
+</html>

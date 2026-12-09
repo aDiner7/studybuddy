@@ -1,0 +1,35 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,SmallCapsFont=lmromancaps10-regular.otf,Ligatures={NoCommon},Kerning=Off]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=0.4in,itemsep=-1pt,topsep=2pt,parsep=0pt}
+\newcommand{\rsection}[1]{\par\vspace{7pt}{\large\scshape #1}\par\vspace{1pt}\hrule\vspace{4pt}}
+\newcommand{\rentry}[2]{\par\vspace{3pt}\hspace*{0.15in}#1\hfill\mbox{#2}\par}
+\newcommand{\rsub}[2]{\hspace*{0.15in}{\small\itshape #1\hfill\mbox{#2}}\par}
+\newcommand{\rline}[1]{\hspace*{0.15in}{\small #1}\par}
+\begin{document}
+\begin{center}{\Huge\scshape Dana Levi}
+\\[2pt]
+{\small (212) 555-0142 $|$ dana.levi@example.edu $|$ github.com/danalevi}
+\end{center}
+\rsection{Education}
+\rentry{\textbf{Yeshiva University}}{New York, NY}
+\rsub{B.S. Computer Science}{Expected May 2028}
+\rsection{Experience}
+\rentry{\textbf{Software Engineering Intern}}{June 2026 to August 2026}
+\rsub{Acme Capital}{New York, NY}
+\begin{itemize}\small
+\item Built a Go service that reconciles 14 ledgers a night
+\end{itemize}
+\rsection{Projects}
+\rentry{\textbf{Coursewise} $|$ \textit{Python, Postgres}}{2026}
+\begin{itemize}\small
+\item Cached extraction on a content hash
+\end{itemize}
+\rsection{Technical Skills}
+\rline{\textbf{Languages:} Python, Go, SQL}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "title": "Today", "x": 0, "y": 0, "w": 1440, "h": 900 },
+    { "file": "Week.dc.html", "title": "Week", "x": 1560, "y": 0, "w": 1440, "h": 900 },
+    { "file": "Status.dc.html", "title": "Status", "x": 0, "y": 1080, "w": 1440, "h": 900 },
+    { "file": "TodayDark.dc.html", "title": "Today, dark", "x": 1560, "y": 1080, "w": 1440, "h": 900 },
+    { "file": "TodayPhone.dc.html", "title": "Today, phone", "x": 3120, "y": 0, "w": 390, "h": 844 }
+  ],
+  "annotations": [
+    { "id": "direction", "x": 3120, "y": 1080, "w": 380, "text": "Direction: no containers. Structure from spacing, hairlines and two weights. Warm off-white ground, one flat dark. One accent (blue) for links and the current thing, red only for deadlines. Courses are a 7px dot; names stay ink. System sans throughout, tabular numerals; mono nowhere on the dashboard. Empty states collapse to one sentence." }
+  ],
+  "launch": { "view": "canvas" }
+}

@@ -1,0 +1,32 @@
+# The hosted product (docs/hosted-prd.md). Not shipped in the student zip.
+# The image and CI install requirements-server.lock, not this file: after a
+# change here, rerun the uv command in the lock's first lines and commit both.
+-r requirements.txt
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+alembic>=1.13
+fastapi>=0.115
+uvicorn>=0.30
+# The Mac app's link is a WebSocket (decision 2026-11-02): uvicorn serves none without a library.
+websockets>=13
+httpx>=0.27
+# StudyBuddy checks a guessed address's mail servers are public before Reacher asks them (decision 2026-10-19).
+# 2.9.2 floor: CVE-2026-128089, fixed in 2.9.2.
+dnspython>=2.9.2
+google-auth>=2.30
+python-multipart
+sentry-sdk>=2.0
+markdown>=3.6
+# Markdown passes raw HTML through; drafts carry collaborator and
+# assignment text, so the rendered page is allow-listed before serving.
+nh3>=0.2
+python-docx>=1.1
+boto3>=1.34
+# Security floors for transitive deps the audit flags; pinned here so the
+# server lock cannot regress below the fixed release even if a direct dep
+# loosens its own bound.
+#   certifi: PYSEC-2026-4320, fixed in 2026.10.19 (via requests/httpx/anthropic).
+certifi>=2026.10.19
+#   opentelemetry-api: CVE-2026-114603, fixed in 1.45.1; CVE-2026-126360, fixed
+#   in 1.45.2 (via google-api-core).
+opentelemetry-api>=1.45.2

@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #faf9f6; color: #1c1b19; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+    a { color: #2a5bd7; text-decoration: none; } a:hover { color: #1e46ad; text-decoration: underline; }
+    h1, h2, h3, p { margin: 0; }
+    .r { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px minmax(0, 1.6fr) 150px; gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(28,27,25,0.08); }
+    .r .n { font-weight: 600; }
+    .r .p { font-size: 13px; color: rgba(28,27,25,0.55); }
+    .r .g { font-weight: 600; text-align: right; }
+    .r .w { font-size: 13px; color: rgba(28,27,25,0.6); }
+    .r .a { text-align: right; }
+    .r .a small { display: block; font-size: 13px; color: rgba(28,27,25,0.55); }
+  </style>
+</helmet>
+<div style="width: 1440px; height: 900px; background: #faf9f6; display: flex; flex-direction: column;">
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 26px 64px 0 64px;">
+    <div style="display: flex; align-items: baseline; gap: 36px;">
+      <div style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">StudyBuddy</div>
+      <div style="display: flex; gap: 26px; font-size: 15px; color: rgba(28,27,25,0.55);">
+        <div>Today</div>
+        <div>Week</div>
+        <div>Assignments</div>
+        <div>Classes</div>
+        <div style="color: #1c1b19; font-weight: 600; border-bottom: 1.5px solid #1c1b19; padding-bottom: 2px;">Status</div>
+        <div>Settings</div>
+      </div>
+    </div>
+    <div style="font-size: 15px; color: rgba(28,27,25,0.55);">Sunday 6 September · Fall 2026</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 96px; padding: 72px 64px 0 64px;">
+
+    <div style="display: flex; flex-direction: column; gap: 40px;">
+      <div style="display: flex; flex-direction: column; gap: 8px; max-width: 62ch;">
+        <h1 style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25;">The term sits at <span style="font-variant-numeric: tabular-nums;">3.35</span> if it ended today.</h1>
+        <p style="font-size: 17px; color: rgba(28,27,25,0.7); line-height: 1.5;">Four of nine classes have a score. At this pace your cumulative lands at 3.14, and 3.40 is the most this term can reach: an A in every class over 32.5 credits, and three of the four scored classes are there.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) 110px minmax(0, 1.6fr) 150px; gap: 24px; padding-bottom: 8px; border-bottom: 1px solid rgba(28,27,25,0.14); font-size: 13px; color: rgba(28,27,25,0.55);">
+          <div>Class</div><div style="text-align: right;">Grade</div><div>How it is weighed</div><div style="text-align: right;">Attendance</div>
+        </div>
+
+        <div class="r">
+          <div><div class="n">Principles of Economics</div><div class="p">K. Novak</div></div>
+          <div class="g" style="color: #b3261e;">47.0% F</div>
+          <div class="w">Syllabus weights, 10% of the course graded so far. 60% for a D-.</div>
+          <div class="a">2 classes<small>no limit stated</small></div>
+        </div>
+        <div class="r">
+          <div><div class="n">First Year Writing</div><div class="p">D. Lindgren</div></div>
+          <div class="g" style="color: rgba(28,27,25,0.45); font-weight: 400;">no score</div>
+          <div class="w">Canvas has no current score.</div>
+          <div class="a">2 of 2 allowed<small>none missed</small></div>
+        </div>
+        <div class="r">
+          <div><div class="n">Hebrew Language and Literature</div><div class="p"></div></div>
+          <div class="g" style="color: rgba(28,27,25,0.45); font-weight: 400;">no score</div>
+          <div class="w">No classes yet.</div>
+          <div class="a">—<small>no limit stated</small></div>
+        </div>
+        <div class="r">
+          <div><div class="n">Prayer Seminar</div><div class="p"></div></div>
+          <div class="g">100% A</div>
+          <div class="w">Canvas score, no syllabus weights.</div>
+          <div class="a">4 of 4<small>none missed</small></div>
+        </div>
+        <div class="r">
+          <div><div class="n">Survey of Jewish Thought I</div><div class="p"></div></div>
+          <div class="g">100% A</div>
+          <div class="w">Canvas score, no syllabus weights.</div>
+          <div class="a">3 of 3<small>none missed</small></div>
+        </div>
+        <div class="r">
+          <div><div class="n">The Physical Universe</div><div class="p"></div></div>
+          <div class="g" style="color: rgba(28,27,25,0.45); font-weight: 400;">no score</div>
+          <div class="w">Canvas has no current score.</div>
+          <div class="a" style="color: #8a5a00;">1 absence left<small>of 3 allowed</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(28,27,25,0.14);">
+          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Study plan</h2>
+          <span style="font-size: 13px; color: rgba(28,27,25,0.55);">63 blocks placed</span>
+        </div>
+        <p style="font-size: 15px; color: rgba(28,27,25,0.7); line-height: 1.5;">Blocks land 14, 7, 3 and 1 days before each assessment, sized by what it is worth, from 20:00, never over a class or a day the university is closed. They are on your calendar feed; a moved date clears its stranded block on the next run.</p>
+        <label style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px;"><span style="width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid rgba(28,27,25,0.35); display: inline-block;"></span>I study on Shabbat</label>
+        <p style="font-size: 13px; color: rgba(28,27,25,0.5);">Flip it and the blocks are re-laid tonight.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

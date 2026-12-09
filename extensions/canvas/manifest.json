@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "StudyBuddy for Canvas",
+  "version": "0.3.3",
+  "description": "Sends StudyBuddy your Canvas classes, slides and assignments once a day, read with your own sign-in.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://app.studybuddy.example/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://app.studybuddy.example/*"], "js": ["connect.js"] }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "StudyBuddy for Canvas",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  }
+}

@@ -1,0 +1,58 @@
+# Secret scan and static analysis on a self-hosted runner. Dispatch only,
+# read-only token, no secrets. The checked-out code is never executed here:
+# gitleaks reads files, ruff and bandit parse them.
+name: selfhosted-security
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: selfhosted-security-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+env:
+  GITLEAKS_VERSION: 8.28.0
+  GITLEAKS_SHA256: a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb
+jobs:
+  secret-scan:
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch gitleaks and verify its checksum
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          mkdir gitleaks-bin && tar -xzf gitleaks.tgz -C gitleaks-bin gitleaks
+      # A branch could ship its own allowlist to hide its secrets.
+      - name: Refuse in-tree gitleaks config
+        run: |
+          if git ls-files | grep -E '(^|/)(\.gitleaks\.toml|\.gitleaksignore|gitleaks\.toml)$'; then
+            echo "::error::in-tree gitleaks config found"; exit 1
+          fi
+      - name: Scan the history of the dispatched ref (findings redacted)
+        run: '"$RUNNER_TEMP/gitleaks-bin/gitleaks" detect --source . --ignore-gitleaks-allow --redact --no-banner --exit-code 1'
+
+  static-analysis:
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install ruff and bandit from the hashed CI lock into a fresh venv
+        run: |
+          python3.12 -m venv --clear "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes -r requirements-ci.lock
+      - name: ruff, syntax errors and invalid constructs (blocking)
+        run: '"$RUNNER_TEMP/venv/bin/ruff" check --no-cache --select E9,F63,F7 src tests'
+      - name: ruff, undefined names (report only, known baseline in docs/CI.md)
+        continue-on-error: true
+        run: '"$RUNNER_TEMP/venv/bin/ruff" check --no-cache --select F821 --output-format concise src tests'
+      - name: bandit, high severity and high confidence (blocking)
+        run: '"$RUNNER_TEMP/venv/bin/bandit" -q -r src -lll -iii'

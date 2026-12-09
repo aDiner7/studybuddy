@@ -1,0 +1,52 @@
+# StudyBuddy hosted on Fly.io (decision 2026-09-07). Secrets are set with
+# `fly secrets set`, never here: STUDYBUDDY_DATABASE_URL, STUDYBUDDY_MIGRATION_DATABASE_URL,
+# STUDYBUDDY_MASTER_KEYS, STUDYBUDDY_CSRF_SECRET, STUDYBUDDY_GOOGLE_CLIENT_ID,
+# STUDYBUDDY_GOOGLE_CLIENT_SECRET, ANTHROPIC_API_KEY, SENTRY_DSN, STUDYBUDDY_APP_ROLE_PASSWORD,
+# STUDYBUDDY_BILLING_ROLE_PASSWORD and STUDYBUDDY_BILLING_DATABASE_URL (set by the deploy script),
+# and for backups STUDYBUDDY_BACKUP_KEY, STUDYBUDDY_R2_ENDPOINT, STUDYBUDDY_R2_BUCKET,
+# STUDYBUDDY_R2_ACCESS_KEY, STUDYBUDDY_R2_SECRET_KEY; for the on-call alert STUDYBUDDY_ALERT_URL
+# (an ntfy.sh topic reaches a phone) and STUDYBUDDY_HEARTBEAT_URL (a healthchecks.io ping);
+# for billing STUDYBUDDY_STRIPE_WEBHOOK_SECRET, STUDYBUDDY_PAYMENT_LINK (the URL),
+# STUDYBUDDY_PAYMENT_LINK_ID (plink_...) and STUDYBUDDY_BILLING_PORTAL (the customer portal login link).
+# STUDYBUDDY_STRIPE_API_KEY, optional: a restricted key allowed three requests and no more
+# (POST /v1/customers/{id}/balance_transactions, GET /v1/subscriptions, DELETE /v1/subscriptions/{id}).
+# Unset, StudyBuddy only listens to Stripe: no free-month credit, no cancel on end or delete.
+app = "studybuddy-school"
+primary_region = "ewr"
+
+[build]
+
+# STUDYBUDDY_BASE_URL is set by scripts/hosted_deploy.sh: the fly.dev name, or
+# the custom domain when DOMAIN is given. Every absolute URL, the Origin
+# check and the OAuth callbacks derive from it.
+[env]
+
+[deploy]
+  release_command = "python -m studybuddy_server.migrate"
+
+[processes]
+  web = "python -m uvicorn studybuddy_server.main:app --host 0.0.0.0 --port 8000"
+  worker = "python -m studybuddy_server.scheduler"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["web"]
+
+[[http_service.checks]]
+  path = "/health"
+  interval = "30s"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  processes = ["web"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
+  processes = ["worker"]

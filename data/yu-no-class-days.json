@@ -1,0 +1,38 @@
+{
+  "_source": "YU Undergraduate Academic Calendar 2026-27 (registrar PDF, yu.edu/registrar/ug-calendar), parsed by text position 2026-08-28.",
+  "_note": "Days marked REMOTE INSTRUCTION, 'Monday classes meet' or 'Friday classes meet' are NOT listed: those sessions happen, just remotely or on a shifted timetable. Cross-checked against PHY-1021's syllabus, which lists all 28 of its class dates and independently confirms 9/7, 9/14, 9/21, 9/28, 9/30 and 10/5 as days off for Yeshiva College, and confirms that YC DOES meet during the UTS Chanukah break.",
+  "term_start": "2026-08-31",
+  "last_regular_class_day": {
+    "uts": "2026-12-17",
+    "general": "2026-12-23"
+  },
+  "_last_regular_note": "Registrar term runs to 2027-01-05. UTS finals are 12/21-12/23 so Zman classes stop at 12/17; PHY-1021's syllabus runs to 12/23, so the general term stops there.",
+  "all_schools": {
+    "2026-09-07": "Labor Day (Ari confirms JSS is off too, not only MYP)",
+    "2026-09-14": "Fast of Gedaliah",
+    "2026-09-21": "Yom Kippur",
+    "2026-09-28": "Sukkot",
+    "2026-09-29": "Sukkot",
+    "2026-09-30": "Sukkot",
+    "2026-10-01": "Sukkot",
+    "2026-10-05": "Travel Day (after Simchas Torah)",
+    "2026-11-26": "Thanksgiving",
+    "2026-11-27": "Thanksgiving"
+  },
+  "uts_only": {
+    "2026-12-07": "UTS Chanukah Break",
+    "2026-12-09": "UTS Chanukah Break",
+    "2026-12-10": "UTS Chanukah Break"
+  },
+  "_swaps": {
+    "2026-09-16": "Wed runs a MONDAY timetable -- Mon-pattern classes meet, Tue/Thu do not (already correct)",
+    "2026-10-07": "Wed runs a MONDAY timetable (already correct)",
+    "2026-12-08": "Tue: UTS classes meet; non-UTS meet AFTER 3pm. POL-1301 starts at 15:00 -- borderline, kept"
+  },
+  "schedule_swaps": {
+    "2026-09-16": "MO",
+    "2026-09-22": "FR",
+    "2026-10-07": "MO"
+  },
+  "_swaps_note": "Days where YU runs another weekday's timetable. A course meets if the SWAPPED weekday is in its meeting days, not the actual one. 9/22 is a Tuesday running a FRIDAY schedule: none of Ari's courses meet Friday, so nothing of his runs that day -- six classes had been wrongly scheduled before this was modelled. A no-class day always beats a swap. 2026-12-08 is deliberately NOT listed: the calendar says 'Friday Classes Meet' AND 'UTS Classes Meet' AND 'Non UTS Classes meet after 3pm', so it is an exception day rather than a clean swap -- all courses are kept, and POL-1301 at 15:00 sits on the 'after 3pm' boundary."
+}

@@ -1,0 +1,354 @@
+/* The landing page at / (site.html). The policy allows nothing inline, so its styles live here. */
+@font-face{font-family:"Bricolage Grotesque";src:url("landing-bricolage.woff2?v=85f55a58a31e") format("woff2");font-weight:500 800;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Geist";src:url("landing-geist.woff2?v=9b6f5ff45b27") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Archivo";src:url("landing-archivo.woff2?v=86b5bbe21404") format("woff2");font-weight:800 900;font-stretch:125%;font-display:swap}
+/* The old page's world (site.css before PR 480): black, #111112 panels, a night sea that brightens to
+   #7cc4ff at the horizon. The product sits on that sea. */
+:root{
+  --bg:#000;--panel:#111112;--panel-2:#17171a;--panel-3:#1b1b1f;
+  --deep:#050b16;--navy:#0d2440;--sea:#1e5f96;--sky:#7cc4ff;--ink-blue:#14214f;
+  --blue:#2f7fc0;--sun:#FFC93C;
+  --text:#fff;--dim:rgba(255,255,255,.66);--faint:rgba(255,255,255,.46);
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --strong:"Archivo","Bricolage Grotesque",sans-serif;--g:clamp(16px,4vw,40px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--g)}
+.ser{font-family:var(--strong);font-weight:900;font-stretch:125%;letter-spacing:-.02em;font-size:.8em;color:var(--sky)}
+.btn{display:inline-flex;align-items:center;gap:.5em;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;border:0;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-light{background:#fff;color:#000}.btn-light:hover{background:#e7e7ea}
+.btn .arr{transition:transform .2s var(--ease)}.btn:hover .arr{transform:translateX(3px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--dim)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 12px var(--sky)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+.nav.solid{background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px/1 var(--display);letter-spacing:-.03em}
+.logo svg{width:24px;height:24px}
+.nav-links{display:flex;gap:26px;font-size:15px;color:var(--dim);margin-left:auto}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;gap:14px;align-items:center}
+.nav-cta .in{font-size:15px;color:var(--dim)}
+.nav-cta .btn{height:38px;padding:0 16px;font-size:14px}
+
+/* sections */
+.sec{padding:120px 0}
+.intro{max-width:660px}
+.intro.c{margin:0 auto;text-align:center}
+.intro h2{font-size:clamp(2.1rem,4vw,3.4rem);margin:16px 0 18px}
+.intro p{font-size:18px;color:var(--dim)}
+
+/* pricing: one panel lit from the horizon */
+.price-sec{position:relative;overflow:hidden;isolation:isolate}
+.plan{max-width:520px;margin:56px auto 0;background:rgba(17,17,18,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:inset 0 0 0 1px var(--line-2),0 30px 80px -30px rgba(124,196,255,.4);padding:36px;text-align:left}
+.plan .nm{font-size:14px;color:var(--dim);font-weight:500}
+.amt{font:800 64px/1 var(--display);letter-spacing:-.04em;margin:10px 0 4px}
+.amt small{font:500 16px var(--body);color:var(--dim);letter-spacing:0}
+.plan ul{display:grid;gap:12px;margin:24px 0 28px}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(124,196,255,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.4L13 6.6' fill='none' stroke='%237cc4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan .btn{width:100%;justify-content:center}
+.plan .fine{font-size:13px;color:var(--faint);margin-top:14px;text-align:center}
+
+/* faq + close */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.faq h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+details{border-top:1px solid var(--line-2);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line-2)}
+summary{cursor:pointer;list-style:none;font:600 18px var(--display);letter-spacing:-.01em;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sky);font-size:24px;line-height:1;transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--dim);margin-top:10px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:36px 0 52px;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+/* Muse: the student's chat, where StudyBuddy shows up */
+
+@media (max-width:900px){
+  .nav-links,.nav-cta .in{display:none}
+  .nav .wrap{justify-content:space-between}
+  .sec{padding:80px 0}
+  .faq{grid-template-columns:1fr}
+  .plan{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== White pages, one dusk coastline at the top (direction 2026-11-08) ===== */
+:root{
+  --bg:#fff;--panel:#fff;--panel-2:#F7F8FA;--panel-3:#F1F3F6;
+  --text:#0B1220;--dim:rgba(11,18,32,.72);--faint:rgba(11,18,32,.64);
+  --line:rgba(11,18,32,.08);--line-2:rgba(11,18,32,.14);--blue:#1D5BFF;--sky:#2F7FC0;
+}
+html,body{background:#fff;color:var(--text)}
+.ser{color:var(--text)}
+.sec .ser,.faq .ser{color:var(--text)}
+.intro h2{font-weight:600;letter-spacing:-.04em}
+.intro h2 .ser{color:var(--blue)}
+.tag{color:var(--faint)}
+.tag::before{background:var(--blue);box-shadow:none}
+.btn-light{background:var(--text);color:#fff}.btn-light:hover{background:#1f2937}
+.price-sec{background:var(--panel-2)}
+.plan{background:#fff;backdrop-filter:none;box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(11,18,32,.35)}
+.plan li::before{background:#0a0a0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.4L13 6.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+summary::after{color:#0a0a0a}
+footer a:hover{color:var(--text)}
+.nav.solid{background:rgba(255,255,255,.86);box-shadow:0 1px 0 var(--line)}
+.nav.solid .logo,.nav.solid .nav-links a,.nav.solid .in{color:var(--text)}
+.nav.solid .btn-light{background:var(--text);color:#fff}
+
+/* ===== The hero (Grok's handoff, 2026-11-08), in black and white ===== */
+.nav{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .logo,.nav .nav-links a,.nav .in{color:#0a0a0a}
+.nav .nav-links a{color:rgba(10,10,10,.66)}.nav .nav-links a:hover{color:#0a0a0a}
+.nav .logo svg path{stroke:#0a0a0a}
+.nav .nav-links{margin:0 auto}
+.nav .nav-cta .in{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2);font-size:14px}
+.nav .btn-light,.nav.solid .btn-light{background:#0a0a0a;color:#fff}.nav .btn-light:hover{background:#262626}
+.gh{position:relative;background:#fff;color:#0a0a0a;padding:136px 0 104px;border-bottom:1px solid rgba(10,10,10,.08);overflow:hidden}
+.gh h1{font:700 clamp(2.2rem,3.3vw,3.05rem)/1.06 var(--display);letter-spacing:-.04em;margin:0 0 22px;color:#0a0a0a;text-wrap:balance}
+/* the two strong phrases: ocean blue, underlined in the same blue, drawn in after the headline */
+.gh h1 .ser{color:#0A5BD3;background:linear-gradient(#0A5BD3,#0A5BD3) no-repeat 0 92%/100% .1em;padding-bottom:.04em}
+@media (prefers-reduced-motion:no-preference){
+  .gh h1 .ser{background-size:0 .1em;animation:underline .8s .45s cubic-bezier(.65,0,.35,1) forwards}
+  .gh h1 .ser + .ser,.gh h1 .ser ~ .ser{animation-delay:.8s}
+}
+@keyframes underline{to{background-size:100% .1em}}
+@media (max-width:900px){
+  .gh{padding:104px 0 64px}
+}
+
+.lx-wrap{max-width:1200px;margin:0 auto;padding:0 var(--g)}
+/* the FAQ (audit 2026-11-08): the heading stays in view beside the questions, with a person to ask; links look like links */
+.faq-side{position:sticky;top:104px;align-self:start}
+.faq-ask{margin-top:18px;font-size:16px;color:var(--dim);max-width:30ch}
+.faq-ask a,details p a{color:#0a0a0a;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.faq-ask a:hover,details p a:hover{color:#0A5BD3}
+@media (max-width:900px){.faq-side{position:static}}
+
+/* the hero's Pause (WCAG 2.2.2) */
+.ar-pause{display:none;margin:10px auto 0;align-items:center;gap:8px;font-size:12.5px;color:var(--faint);background:none;border:0;padding:6px 0;cursor:pointer}
+.js .ar-pause{display:flex}
+.ar-pause[hidden]{display:none}
+.ar-pause i{width:8px;height:10px;border-left:2.5px solid currentColor;border-right:2.5px solid currentColor}
+.ar-pause[aria-pressed=true] i{width:0;height:0;border:0;border-left:9px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* ===== Scroll reveals (2026-11-08): only elements below the fold, only with motion allowed ===== */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .js .rv.rv-in{opacity:1;transform:none}
+  #faq details.rv:nth-of-type(2){transition-delay:.05s}#faq details.rv:nth-of-type(3){transition-delay:.1s}
+  #faq details.rv:nth-of-type(4){transition-delay:.15s}#faq details.rv:nth-of-type(5){transition-delay:.2s}#faq details.rv:nth-of-type(6){transition-delay:.25s}
+}
+
+/* ===== The structure of 2026-11-12: a centred hero over a phone, since 2026-11-24 the sections under it
+   cut to four (Ari). White ground, near-black ink, the sky blue as a wash behind one phrase a heading. ===== */
+.st-hero{--ink:#0a0a0a;--faint:rgba(10,10,10,.6);--line:rgba(10,10,10,.1);padding:132px 0 48px;border-bottom:0;text-align:center}
+.st-copy{max-width:860px;margin:0 auto;padding:0 var(--g)}
+.st-hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+/* the strong phrases in the page's blue, underlined and drawn in after the headline (the .gh rules above, Ari
+   2026-11-12); they keep the headline's own face */
+.st-hero h1 .ser{font:inherit}
+.st-sub{font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.55;color:var(--faint);max-width:56ch;margin:22px auto 0}
+/* a highlighted phrase (Ari, 2026-11-12): the hero's treatment, blue and underlined, the line drawn in when it comes
+   into view (landing.js adds mk-in); without the script, or with motion off, it stands drawn */
+mark{color:#0A5BD3;background:linear-gradient(#0A5BD3,#0A5BD3) no-repeat 0 92%/100% .1em;padding-bottom:.04em}
+@media (prefers-reduced-motion:no-preference){
+  .js mark{background-size:0 .1em;transition:background-size .8s cubic-bezier(.65,0,.35,1) .2s}
+  .js mark.mk-in{background-size:100% .1em}
+}
+
+@media (max-width:900px){
+  .st-hero{padding:104px 0 56px}
+}
+
+/* a message arriving, and the reply's dots */
+@keyframes ar-pop{from{opacity:0;transform:scale(.9) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes ar-dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+
+/* the welcome page's lede (welcome.html) */
+.st-apps-lede{font-size:18px;line-height:1.55;color:rgba(10,10,10,.68);max-width:52ch;margin:0 auto 56px}
+/* without StudyBuddy and with it (Ari, 2026-11-23): two columns where the tiles were, one on a phone */
+.st-ww{padding:88px 0 96px;text-align:center}
+.st-ww h2{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.045em;margin:0 auto 48px;max-width:18ch}
+.st-ww-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin:0 auto;text-align:left}
+.st-ww-col{border-radius:24px;padding:28px 30px 30px}
+.st-ww-col h3{font-size:22px;margin:0 0 18px}
+.st-ww-col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.st-ww-col li{position:relative;padding-left:30px;font-size:16px;line-height:1.5}
+.st-ww-col li::before{position:absolute;left:0;top:.1em;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--body)}
+.st-ww-off{background:#F7F8FA;box-shadow:0 0 0 1px rgba(10,10,10,.05);color:rgba(10,10,10,.72)}
+.st-ww-off h3{color:rgba(10,10,10,.72)}
+.st-ww-off li::before{content:"\2715";background:rgba(10,10,10,.08);color:rgba(10,10,10,.6)}
+.st-ww-on{background:#EEF4FF;box-shadow:0 0 0 1px rgba(10,91,211,.18);color:#0a0a0a}
+.st-ww-on h3{color:#0A5BD3}
+.st-ww-on li::before{content:"\2713";background:#0A5BD3;color:#fff}
+@media (max-width:900px){
+  .st-ww{padding:64px 0 72px}
+  .st-ww h2{margin-bottom:32px}
+  .st-ww-cols{grid-template-columns:1fr;gap:14px}
+  .st-ww-col{padding:24px 22px}
+}
+
+/* the bar's two buttons stay one line each on a phone, now that the trial button reads "Get started for free" */
+.nav .nav-cta .in,.nav-cta .btn{white-space:nowrap}
+@media (max-width:420px){
+  .nav .wrap{gap:10px}
+  .nav-cta{gap:8px}
+  .nav .nav-cta .in{padding:0 10px;font-size:13px}
+  .nav-cta .btn{padding:0 12px;font-size:13px}
+}
+@media (max-width:360px){
+  .nav .nav-cta .in{padding:0 8px;font-size:12px}
+  .nav-cta .btn{padding:0 10px;font-size:12px}
+  .nav .logo{font-size:18px}
+}
+/* ===== The three chats, equal, and the three steps of setup (2026-11-22) ===== */
+.st-chats{padding:72px 0 88px;text-align:center}
+.st-chats h2{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.045em;margin:0 auto 40px;max-width:16ch}
+.st-steps{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:960px;text-align:left;counter-reset:step}
+.st-steps li{counter-increment:step;padding:24px;border-radius:20px;background:rgba(10,10,10,.03)}
+.st-steps li::before{content:"0" counter(step);display:block;font-size:12px;font-weight:700;color:rgba(10,10,10,.5);margin-bottom:10px}
+.st-steps h3{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.st-steps p{margin:0;font-size:15px;line-height:1.5;color:rgba(10,10,10,.68)}
+@media (max-width:900px){
+  .st-chats{padding:56px 0 64px}
+  .st-steps{grid-template-columns:1fr;gap:14px}
+}
+
+/* ===== The hero of 2026-11-24 (Ari): Claude's look from the launch film (claude.ai, light: a warm cream ground,
+   the name in terracotta, your messages in a soft bubble, replies as plain serif text), one chat that keeps going,
+   and around the phone the cards each answer was made from. Transform and opacity only: motion stays light. ===== */
+.hc-stage{position:relative;width:min(1080px,calc(100% - 2 * var(--g)));margin:52px auto 0}
+.hc-phone{position:relative;z-index:3;display:flex;flex-direction:column;width:310px;max-width:100%;aspect-ratio:9/19.5;margin:0 auto;
+  background:#FAF9F5;border-radius:50px;padding:12px 12px 24px;text-align:left;color:#1F1E1D;
+  box-shadow:0 0 0 9px #111,0 0 0 10px #3a3a3a,0 50px 90px -40px rgba(10,10,10,.55)}
+.hc-phone::after{content:"";position:absolute;left:50%;bottom:9px;width:110px;height:5px;margin-left:-55px;border-radius:999px;background:#111}
+.hc-island{width:96px;height:26px;border-radius:999px;background:#111;margin:2px auto 10px;flex:none}
+.hc-head{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:10px;border-bottom:1px solid rgba(31,30,29,.1)}
+.hc-head b{font:800 21px/1.1 var(--display);letter-spacing:-.03em;color:#C15F3C}
+.hc-head em{font-style:normal;font-size:11px;font-weight:600;color:rgba(31,30,29,.62);background:rgba(31,30,29,.06);border-radius:999px;padding:1px 9px}
+.hc-chat{position:relative;flex:1;min-height:0;overflow:hidden;padding:12px 2px 0;font-size:14px;line-height:1.42;display:flex;flex-direction:column;justify-content:flex-end;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 48px);mask-image:linear-gradient(to bottom,transparent 0,#000 48px)}
+.hc-thread{display:grid;gap:9px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.hc-me{justify-self:end;max-width:86%;background:#EFEDE6;border-radius:14px;padding:8px 12px}
+.hc-ai{justify-self:start;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.32;padding:0 2px}
+.hc-ai b{font-weight:700}
+.hc-via{margin:0;padding:0 2px;font-size:12px;color:rgba(31,30,29,.62)}
+.hc-via::after{content:" ›";color:rgba(31,30,29,.45)}
+.hc-dots{display:flex;gap:5px;padding:6px 2px}
+.hc-dots i{width:8px;height:8px;border-radius:50%;background:#D97757;animation:ar-dot 1s infinite}
+.hc-dots i:nth-child(2){animation-delay:.15s}.hc-dots i:nth-child(3){animation-delay:.3s}
+.hc-att{justify-self:start;display:flex;align-items:center;gap:10px;width:228px;background:#fff;border-radius:12px;padding:8px 10px;
+  box-shadow:inset 0 0 0 1px rgba(31,30,29,.13)}
+.hc-att>i{font-style:normal;flex:none;display:grid;place-items:center;width:32px;height:40px;border-radius:7px;background:#FDECEA;color:#C5221F;font:700 10.5px/1 var(--body,inherit)}
+.hc-att b{display:block;font-size:13px;font-weight:600;line-height:1.25}
+.hc-att small{display:block;font-size:11.5px;color:rgba(31,30,29,.62);margin-top:2px}
+.hc-compose{flex:none;display:flex;align-items:center;gap:8px;height:42px;margin-top:10px;padding:0 6px 0 14px;background:#fff;border-radius:16px;
+  box-shadow:inset 0 0 0 1px rgba(31,30,29,.14),0 6px 18px -12px rgba(31,30,29,.35)}
+.hc-field{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;color:rgba(31,30,29,.55)}
+.hc-field.typed{color:#1F1E1D}
+.hc-send{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#D97757}
+.hc-send svg{width:13px;height:13px}
+.hc-pop{animation:ar-pop .4s cubic-bezier(.34,1.56,.64,1) both}
+.hc-me.hc-pop{transform-origin:100% 100%}
+.hc-fly{position:absolute;left:0;top:0;z-index:5;pointer-events:none;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.hc-fly .hc-att{box-shadow:inset 0 0 0 1px rgba(31,30,29,.13),0 18px 36px -16px rgba(10,10,10,.45)}
+
+/* the cards: a source on the left, what came of it on the right, each step's pair lit while its exchange plays */
+.hc-cards{position:absolute;inset:0;z-index:2;pointer-events:none;text-align:left}
+.hc-card{position:absolute;width:250px;margin:0;background:#fff;border-radius:18px;padding:14px 16px 18px;overflow:hidden;font-size:13px;line-height:1.4;
+  box-shadow:0 0 0 1px rgba(10,10,10,.07),0 30px 56px -32px rgba(10,10,10,.5)}
+.hc-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px}
+.hc-l{right:calc(50% + 196px);top:70px}
+.hc-r{left:calc(50% + 196px);top:250px}
+.hc-canvas::after{background:#E72429}.hc-gcal::after{background:#4285F4}.hc-memo::after{background:#FF3B30}.hc-pdf::after{background:#C5221F}
+.hc-studybuddy::after{background:linear-gradient(90deg,#0064E0,#0081FB)}.hc-drive::after{background:linear-gradient(90deg,#0F9D58,#F4B400,#4285F4)}.hc-gh::after{background:#24A47F}.hc-board::after{background:#6B7280}
+.hc-card p{margin:0}
+.hc-k{font-size:11.5px;font-weight:600;color:rgba(10,10,10,.6);margin-bottom:9px!important}
+.hc-t{font-weight:600;font-size:15px;line-height:1.3}
+.hc-m{font-size:12.5px;color:rgba(10,10,10,.65);margin-top:6px!important}
+.hc-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(10,10,10,.08);color:rgba(10,10,10,.7)}
+.hc-row:last-child{border:0}
+.hc-row b{color:#0a0a0a;font-weight:600}
+.hc-blk{border-radius:8px;padding:6px 9px;margin-top:5px!important;background:#F1F3F6;font-weight:500}
+.hc-study{background:rgba(10,91,211,.12);color:#0A5BD3;font-weight:600}
+.hc-ok{font-size:11px;font-weight:600;border-radius:999px;padding:3px 8px;background:#E3F4EA;color:#17733F;align-self:center}
+.hc-q{display:flex;align-items:center;gap:8px;margin-top:8px!important}
+.hc-q i{flex:1;height:7px;border-radius:4px;background:#EEF0F3}
+.hc-q em{font-style:normal;font-size:10.5px;font-weight:600;color:#0A5BD3;background:#EAF1FC;border-radius:999px;padding:3px 7px}
+.hc-f{display:grid;gap:2px;padding:6px 0;border-bottom:1px solid rgba(10,10,10,.08)}
+.hc-f small{font-size:10.5px;font-weight:600;color:rgba(10,10,10,.6)}
+.hc-btn{margin-top:10px!important;text-align:center;border-radius:10px;padding:9px;font-weight:600;color:#fff;background:#0a0a0a}
+.hc-wave{display:flex;align-items:center;gap:4px;height:28px;margin:8px 0 2px}
+.hc-wave i{flex:1;max-width:5px;height:40%;border-radius:3px;background:#FF3B30;opacity:.85}
+.hc-wave i:nth-child(3n){height:85%}.hc-wave i:nth-child(4n+1){height:60%}.hc-wave i:nth-child(5n+2){height:100%}
+.hc-hl{border-radius:4px;padding:0 3px;margin:0 -3px;white-space:nowrap;
+  background:linear-gradient(rgba(10,91,211,.16),rgba(10,91,211,.16)) no-repeat 0 0/100% 100%}
+/* still (motion off, a late script): the first step's pair stands; the rest are not drawn */
+.hc-card:not([data-step="0"]){display:none}
+.hc-live .hc-card{display:block;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .22s ease-in,transform .22s ease-in}
+.hc-live .hc-card.on{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.16,1,.3,1) .28s,transform .6s cubic-bezier(.34,1.4,.64,1) .28s}
+.hc-live .hc-r.on{transition-delay:.4s}
+.hc-live .hc-hl{background-size:0 100%;transition:background-size .5s cubic-bezier(.16,1,.3,1)}
+.hc-live .lit .hc-hl{background-size:100% 100%}
+.hc-live .lit .hc-wave i{animation:hc-wave .9s ease-in-out infinite alternate}
+.hc-live .lit .hc-wave i:nth-child(2n){animation-delay:.2s}.hc-live .lit .hc-wave i:nth-child(3n){animation-delay:.35s}
+@keyframes hc-wave{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+/* a slow drift around the phone, so the scene is alive between steps */
+@media (prefers-reduced-motion:no-preference){
+  .hc-live .hc-l.on{animation:hc-drift 6s ease-in-out .6s infinite alternate}
+  .hc-live .hc-r.on{animation:hc-drift 7s ease-in-out .8s infinite alternate-reverse}
+  .hc-held .hc-card,.hc-held .hc-pop,.hc-held .hc-dots i,.hc-held .lit .hc-wave i{animation-play-state:paused!important}
+}
+@keyframes hc-drift{from{translate:0 0}to{translate:0 -10px}}
+.hc-stage .ar-pause{margin-top:22px}
+/* a phone: the pair sits side by side above the phone, smaller, and the file still flies down into the chat */
+@media (max-width:1000px){
+  .hc-cards{position:relative;inset:auto;height:150px;margin:0 auto 18px;max-width:520px}
+  .hc-card{width:calc(50% - 6px);top:0;padding:10px 11px 14px;font-size:11px;border-radius:14px}
+  .hc-l{left:0;right:auto}.hc-r{right:0;left:auto;top:0}
+  .hc-k{font-size:10px;margin-bottom:6px!important}.hc-t{font-size:12.5px}.hc-m{font-size:10.5px}
+  .hc-row{padding:4px 0;gap:6px}.hc-row span:not(.hc-hl):not(.hc-ok){display:none}
+  .hc-card{max-height:150px}.hc-f:nth-of-type(2),.hc-q:nth-of-type(n+4){display:none}
+  .hc-phone{width:min(290px,78vw);border-radius:44px}
+}
+
+/* which chats StudyBuddy connects to, under the headline (Ari, 2026-11-24): the three, named plainly, each with its mark's colour */
+.hc-works{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;margin:22px auto 0;font-size:15px;font-weight:600;color:rgba(10,10,10,.68)}
+.hc-works span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:999px;background:#fff;color:#0a0a0a;
+  box-shadow:0 0 0 1px rgba(10,10,10,.1),0 8px 18px -12px rgba(10,10,10,.35)}
+.hc-works span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.hc-chat-claude{--dot:#D97757}.hc-chat-gpt{--dot:#10A37F}.hc-chat-muse{--dot:#0064E0}
+/* the comma and "or" are read aloud, not drawn: the pills already read as a list */
+.hc-needs{margin:14px auto 0;font-size:14px;color:var(--faint)}
+/* The email's line, on a phone only (Ari, 2026-12-01): studybuddy.css's setup test for a touch screen. */
+.onphone{display:none}
+@media (hover:none) and (pointer:coarse){.onphone{display:block}}
+.hc-works i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:420px){.hc-works{gap:6px;font-size:13px}.hc-works span{gap:6px;padding:6px 10px 6px 8px}.hc-works span::before{width:8px;height:8px}}
+
+/* The referral welcome page's note to the inviter (2026-11-17): a few funny lines to pick from, then its one button. */
+.invite-note{max-width:520px;margin:0 auto;display:grid;gap:14px;text-align:left}
+.invite-note fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.invite-note legend{font-size:14px;color:rgba(10,10,10,.6);margin-bottom:8px;padding:0}
+.invite-pick{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid rgba(10,10,10,.12);background:#fff;font-size:15px;line-height:1.4;color:#0a0a0a;cursor:pointer}
+.invite-pick input{margin:3px 0 0;accent-color:#0A5BD3}
+.invite-pick:has(input:checked){border-color:#0A5BD3;box-shadow:0 0 0 1px #0A5BD3}
+.invite-pick:has(input:focus-visible){outline:2px solid #0A5BD3;outline-offset:2px}
+.invite-note .btn{justify-self:center;margin-top:4px}
+.invite-note .invite-sms{justify-self:center;font-size:14px;color:rgba(10,10,10,.6);text-decoration:underline;text-underline-offset:3px}

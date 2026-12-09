@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddy test page</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; color: #1d2433; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  li { margin: 4px 0; }
+  .yes { color: #0a7a3d; font-weight: 600; }
+  .no { color: #a33; font-weight: 600; }
+  pre { white-space: pre-wrap; background: #f3f5f8; padding: 8px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>StudyBuddy test page</h1>
+<p>Tell StudyBuddy what this page says. It checks whether the page can reach StudyBuddy through your agent.</p>
+<ul id="out"></ul>
+<pre id="answer">No answer from StudyBuddy yet.</pre>
+<script>
+// The Muse page spike (2026-10-27): which bridge the host gives a page, and whether careers_whoami answers through it.
+const out = document.getElementById("out"), answer = document.getElementById("answer");
+function line(label, ok, extra) {
+  const li = document.createElement("li");
+  li.innerHTML = `${label}: <span class="${ok ? "yes" : "no"}">${ok ? "yes" : "no"}</span>`;
+  if (extra) li.append(" " + extra);
+  out.append(li);
+}
+// Only the answer's top-level keys are shown, never a value (Codex, 2026-10-27).
+function show(via, r) {
+  if (!r || r.isError) { line(`Tool call through ${via}`, false, "(StudyBuddy refused or failed)"); return; }
+  let value = r.structuredContent;
+  if (!value) { try { value = JSON.parse(r.content[0].text); } catch (e) {} }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    line(`Tool call through ${via}`, false, "(the answer was not what careers_whoami gives)"); return;
+  }
+  line(`Tool call through ${via}`, true);
+  answer.textContent = `StudyBuddy answered through ${via}. careers_whoami gave: ${Object.keys(value).join(", ")}`;
+}
+line("Drawn as a page", true);
+line("window.openai", !!window.openai);
+line("window.claude", !!window.claude);
+line("Inside a frame", window.parent !== window);
+
+if (window.openai && window.openai.callTool) {
+  window.openai.callTool("careers_whoami", {}).then(r => show("window.openai", r),
+    e => line("window.openai.callTool", false, String(e)));
+}
+
+// The MCP Apps standard: JSON-RPC to the host over postMessage.
+let next = 1;
+const waiting = {};
+function ask(method, params) {
+  const id = next++;
+  window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+  return new Promise((ok, fail) => { waiting[id] = { ok, fail }; setTimeout(() => fail("no reply in 5 s"), 5000); });
+}
+window.addEventListener("message", ev => {
+  const m = ev.data;
+  // Only the host's own replies count (Codex, 2026-10-27).
+  if (ev.source !== window.parent || !m || m.jsonrpc !== "2.0" || !(m.id in waiting)) return;
+  const w = waiting[m.id]; delete waiting[m.id];
+  m.error ? w.fail(m.error.message || JSON.stringify(m.error)) : w.ok(m.result);
+});
+if (window.parent !== window) {
+  ask("ui/initialize", { protocolVersion: "2026-01-26", appInfo: { name: "studybuddy-test", version: "1" }, appCapabilities: {} })
+    .then(host => {
+      // A spike: another dated version is still tried and shown, since which one Muse speaks is what we are here to
+      // learn; anything that is not a date stops the handshake (Codex, 2026-10-27).
+      const v = host && host.protocolVersion;
+      if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw "the host's answer named no protocol version";
+      line("MCP Apps host answered", true, `(version ${v}${v === "2026-01-26" ? "" : ", not this page's"})`);
+      window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*");
+      return ask("tools/call", { name: "careers_whoami", arguments: {} });
+    })
+    .then(r => show("MCP Apps", r), e => line("MCP Apps", false, String(e)));
+}
+</script>
+</body>
+</html>

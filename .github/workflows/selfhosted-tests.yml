@@ -1,0 +1,62 @@
+# Self-hosted test run for the StudyBuddy suites. Dispatch only: nothing runs until
+# someone starts it from the Actions tab, and it needs a registered runner
+# carrying every label below (docs/CI.md). No secrets, read-only token.
+name: selfhosted-tests
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: selfhosted-tests-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+defaults:
+  run:
+    shell: bash
+jobs:
+  suite:
+    name: pytest (tests/, no server)
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the hashed server lock into a fresh venv
+        run: |
+          python3.12 -m venv --clear "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes -r requirements-server.lock
+      - name: Run the suite
+        run: >
+          "$RUNNER_TEMP/venv/bin/python" -I -m pytest -q -p no:cacheprovider
+          --ignore=tests/server
+
+  server:
+    name: pytest (tests/server, own Postgres cluster)
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Require Postgres 16 binaries and a non-root user
+        run: |
+          if [ "$(id -u)" = 0 ]; then
+            echo "::error::initdb refuses to run as root; the runner service must be unprivileged."; exit 1
+          fi
+          test -x /usr/lib/postgresql/16/bin/initdb || {
+            echo "::error::postgresql-16 server binaries are not installed on this runner (docs/CI.md)."; exit 1; }
+      - name: Install the hashed server lock into a fresh venv
+        run: |
+          python3.12 -m venv --clear "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes -r requirements-server.lock
+      - name: Run the server suite
+        env:
+          STUDYBUDDY_TEST_PG_BIN: /usr/lib/postgresql/16/bin
+        run: >
+          "$RUNNER_TEMP/venv/bin/python" -I -m pytest -q -p no:cacheprovider tests/server
+      # The tests start their own cluster; do not leave it behind on cancel or timeout.
+      - name: Stop any leftover test Postgres
+        if: always()
+        run: pkill -u "$(id -un)" -x postgres || true

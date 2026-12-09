@@ -1,0 +1,40 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+# Per-user coursework. Everything under data/ is one student's semester --
+# roster, extracts, notes, GPA, Docs indexes -- and a fresh clone starts empty.
+# Only the YU calendar facts and the recordings drop point are tracked.
+data/*
+!data/yu-no-class-days.json
+!data/recordings/
+!data/README.md
+.DS_Store
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+credentials.json
+token.json
+token-school.json
+.claude/settings.local.json
+# The evals' results and traces quote course material (decision 2026-11-16).
+.claude/hillclimb/
+
+# Lecture audio. Large, and it contains other people's voices -- it stays on
+# this machine. The folder and its README are tracked so the drop point exists
+# on a fresh clone.
+data/recordings/*
+!data/recordings/README.md
+token-drive.json
+# drive_inbox.py --authorise keeps the previous grant beside the new one
+token-drive.json.bak
+
+# Per-machine tool state. .codex/config.toml carries an absolute user path;
+# .impeccable-disabled is a local skill switch.
+.codex/
+.impeccable-disabled
+.env.hosted
+# Per-machine Browser-pane server config; carries scratchpad paths.
+.claude/launch.json
+design/dashboard/studybuddy-dashboard.html

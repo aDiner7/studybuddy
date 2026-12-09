@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Mock-up for decisions/2026-11-09-the-signed-in-page-is-the-account-not-the-work.md.
+     Sample data only. On white, in the landing page's look (2026-11-08). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddy account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0a0a0a;--dim:#5f6368;--faint:#9aa0a6;--rule:#ececec;--wash:#f6f6f7;--ok:#1e8e3e;--warn:#b06000;--accent:#0a0a0a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:0 auto;padding:22px 16px}
+  .brand{font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
+  header a{color:var(--dim);text-decoration:none;font-size:.9rem}
+  main{max-width:720px;margin:0 auto;padding:8px 16px 80px}
+  h1{font-weight:400;font-size:2.4rem;line-height:1.1;letter-spacing:-.03em;margin:12px 0 6px}
+  .lede{color:var(--dim);margin:0 0 32px}
+  h2{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:40px 0 10px}
+
+  /* Member card: black, like the hero */
+  .card{background:#0a0a0a;color:#fff;border-radius:20px;padding:26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;min-height:170px;
+        background-image:radial-gradient(120% 90% at 100% 0%,#2a2a2a 0,transparent 60%)}
+  .card .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .card .no{font-size:3.6rem;font-weight:500;letter-spacing:-.04em;line-height:1;margin-top:10px}
+  .card .who{text-align:right;font-size:.85rem;color:rgba(255,255,255,.7)}
+  .card .who b{display:block;color:#fff;font-weight:500;font-size:1rem}
+
+  .link{display:flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:6px 6px 6px 18px}
+  .link code{flex:1;font:500 .95rem Inter,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:10px 18px;font:500 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+  .pill.ghost{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+  .note{color:var(--dim);font-size:.88rem;margin:10px 4px 0}
+
+  .count{display:flex;gap:28px;margin:4px 0 14px}
+  .count div{font-size:.85rem;color:var(--dim)}
+  .count b{display:block;font-size:1.8rem;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+  .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .rows li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--rule)}
+  .rows .sub{color:var(--dim);font-size:.88rem}
+  .chip{font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--wash);color:var(--dim);white-space:nowrap}
+  .chip.paying{background:#e6f4ea;color:var(--ok)}
+  .chip.warn{background:#fef3e0;color:var(--warn)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:10px;vertical-align:1px}
+  .dot.warn{background:var(--warn)}
+  .dot.none{background:var(--faint)}
+  .rows a{color:var(--ink)}
+  .rows a.pill{color:#fff;text-decoration:none}
+  .rows a.pill.ghost{color:var(--ink)}
+  .acct li span{color:var(--dim)}
+  .danger{color:#c5221f;background:none;border:0;font:500 .9rem Inter,sans-serif;cursor:pointer;padding:0}
+  .label{position:fixed;right:12px;bottom:12px;font-size:.72rem;color:var(--faint);background:var(--wash);padding:4px 10px;border-radius:999px}
+  @media (max-width:520px){h1{font-size:1.9rem}.card .no{font-size:2.8rem}.card{flex-direction:column;align-items:flex-start}.card .who{text-align:left}}
+</style>
+</head>
+<body>
+<header><span class="brand">StudyBuddy</span><a href="#">Sign out</a></header>
+<main>
+  <h1>Your StudyBuddy</h1>
+  <p class="lede">Your work happens in Muse. This page is your membership and whether StudyBuddy is running.</p>
+
+  <div class="card" aria-label="Member card">
+    <div><div class="tag">StudyBuddy member</div><div class="no">#27</div></div>
+    <div class="who"><b>Sam Rivera</b>Member since Oct 3, 2026</div>
+  </div>
+
+  <h2>Your link</h2>
+  <div class="link"><code>app.studybuddy.example/r/s7k2qx</code><button class="pill" type="button">Copy</button></div>
+  <p class="note">A friend who joins through it and pays gets you a free month, and another at their third payment.</p>
+
+  <h2>People you brought</h2>
+  <div class="count">
+    <div><b>3</b>signed up</div>
+    <div><b>1</b>paying</div>
+    <div><b>1</b>free month earned</div>
+  </div>
+  <ul class="rows">
+    <li><div>j•••@school.edu<div class="sub">Joined Oct 14</div></div><span class="chip paying">Paying · 1 month earned</span></li>
+    <li><div>m•••@school.edu<div class="sub">Joined Nov 2</div></div><span class="chip">On trial · 4 days left</span></li>
+    <li><div>a•••@gmail.com<div class="sub">Joined Nov 8</div></div><span class="chip">Signed up</span></li>
+  </ul>
+
+  <h2>Is StudyBuddy working</h2>
+  <ul class="rows">
+    <li><div><span class="dot"></span>Canvas<div class="sub">Read by Chrome 3 hours ago · 5 classes</div></div></li>
+    <li><div><span class="dot warn"></span>Muse<div class="sub">Last called StudyBuddy 2 nights ago</div></div><a class="pill ghost" href="#">Set up nightly runs</a></li>
+    <li><div><span class="dot none"></span>Drive<div class="sub">Your notes, quizzes and drafts</div></div><a class="pill ghost" href="#">Open Drive</a></li>
+    <li><div><span class="dot"></span>Plan<div class="sub">Free trial · 3 days left, then $7.99 a month</div></div><a class="pill" href="#">Subscribe</a></li>
+  </ul>
+
+  <h2>Account</h2>
+  <ul class="rows acct">
+    <li><span>Sign out of this browser.</span><button class="pill ghost" type="button">Sign out</button></li>
+    <li><span>Delete your account and everything in it.</span><button class="danger" type="button">Delete</button></li>
+  </ul>
+</main>
+<span class="label">Mock-up · sample data</span>
+</body>
+</html>

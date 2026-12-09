@@ -1,0 +1,23 @@
+# StudyBuddy's own Reacher (decision 2026-10-19, Careers checks a guessed address with its own Reacher). It asks a
+# company's mail server whether one guessed address exists and sends nothing. Private network only: no [[services]]
+# and no [http_service], so nothing on the internet reaches it; the web app calls studybuddy-reacher.internal:8080 with
+# the shared secret. Runbook: docs/reacher.md.
+app = "studybuddy-reacher"
+primary_region = "ewr"
+
+[build]
+  # v0.11.8, the version the T0 spike ran (2026-10-19). Pinned by digest: a tag can move.
+  image = "reacherhq/backend:v0.11.8@sha256:6f05f02980c9bebe894d3fc7d312bf569a39063ad3b789bd510631884c7a8153"
+
+[env]
+  RCH__HTTP_HOST = "::"
+  RCH__HELLO_NAME = "app.studybuddy.example"
+  RCH__FROM_EMAIL = "hello@app.studybuddy.example"
+  # Pacing only, never the cap: counted in memory per machine and reset on a restart. StudyBuddy's own counts in Postgres,
+  # under one lock before every ask, are the cap (decision point 3; docs/reacher.md).
+  RCH__THROTTLE__MAX_REQUESTS_PER_MINUTE = "10"
+  RCH__THROTTLE__MAX_REQUESTS_PER_DAY = "200"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"            # not measured yet: docs/reacher.md, Memory

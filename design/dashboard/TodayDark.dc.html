@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #151514; color: #ecebe6; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+    a { color: #7ea4ff; text-decoration: none; } a:hover { color: #a3bdff; text-decoration: underline; }
+    h1, h2, h3, p { margin: 0; }
+  </style>
+</helmet>
+<div style="width: 1440px; height: 900px; background: #151514; display: flex; flex-direction: column;">
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 26px 64px 0 64px;">
+    <div style="display: flex; align-items: baseline; gap: 36px;">
+      <div style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: #ecebe6;">StudyBuddy</div>
+      <div style="display: flex; gap: 26px; font-size: 15px; color: rgba(236,235,230,0.5);">
+        <div style="color: #ecebe6; font-weight: 600; border-bottom: 1.5px solid #ecebe6; padding-bottom: 2px;">Today</div>
+        <div>Week</div>
+        <div>Assignments</div>
+        <div>Classes</div>
+        <div>Status</div>
+        <div>Settings</div>
+      </div>
+    </div>
+    <div style="font-size: 15px; color: rgba(236,235,230,0.5);">Sunday 6 September · Fall 2026</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 96px; padding: 72px 64px 0 64px; flex-grow: 1;">
+
+    <div style="display: flex; flex-direction: column; gap: 56px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 15px; color: rgba(236,235,230,0.5);">Next class, in two days</div>
+        <h1 style="font-size: 40px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #ecebe6;">Prayer Seminar</h1>
+        <div style="font-size: 17px; display: flex; gap: 14px; align-items: baseline;">
+          <span style="font-weight: 600;">Tuesday 09:00–09:55</span>
+          <span style="color: rgba(236,235,230,0.5);">Furst Hall F301</span>
+        </div>
+        <p style="font-size: 15px; color: rgba(236,235,230,0.65); max-width: 58ch; margin-top: 6px;">No notes from the last session yet. They appear the week after its first slides are posted.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(236,235,230,0.16);">
+          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Today</h2>
+          <span style="font-size: 13px; color: rgba(236,235,230,0.5);">Sunday</span>
+        </div>
+        <p style="font-size: 15px; color: rgba(236,235,230,0.5); padding-top: 14px;">Nothing on today.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(236,235,230,0.16);">
+          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Written overnight</h2>
+          <span style="font-size: 13px; color: rgba(236,235,230,0.5);">Run ended 02:41</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #a48ce6; flex: none;"></span><span style="font-weight: 600;">Politics</span></div>
+          <div>Week 2 notes and quiz · the presidency</div>
+          <div style="display: flex; gap: 18px; font-size: 14px;"><a href="#">Read</a><a href="#">PDF</a></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #7ea4ff; flex: none;"></span><span style="font-weight: 600;">Economics</span></div>
+          <div>Homework 1 draft, for you to finish</div>
+          <div style="display: flex; gap: 18px; font-size: 14px;"><a href="#">Edit</a><a href="#">Word</a></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5fc48e; flex: none;"></span><span style="font-weight: 600;">First Year Writing</span></div>
+          <div>Mock exam, one week out</div>
+          <div style="display: flex; gap: 18px; font-size: 14px;"><a href="#">Paper</a><a href="#">PDF</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 48px;">
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(236,235,230,0.16);">
+          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">Due this week</h2>
+          <a href="#" style="font-size: 13px;">All assignments</a>
+        </div>
+        <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="font-size: 13px; color: #ff7b72; font-weight: 600; padding-top: 2px;">Tue</div>
+          <div><div style="font-weight: 600;">Reading: Once More to the Lake</div><div style="font-size: 13px; color: rgba(236,235,230,0.5);">First Year Writing · 18:45</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="font-size: 13px; color: #ff7b72; font-weight: 600; padding-top: 2px;">Wed</div>
+          <div><div style="font-weight: 600;">Homework 1</div><div style="font-size: 13px; color: rgba(236,235,230,0.5);">Economics · 18:45 · draft ready</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="font-size: 13px; color: rgba(236,235,230,0.5); font-weight: 600; padding-top: 2px;">Fri</div>
+          <div><div style="font-weight: 600;">Response paper 1</div><div style="font-size: 13px; color: rgba(236,235,230,0.5);">Jewish Thought · 23:59</div></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(236,235,230,0.16);">
+          <h2 style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">School mail</h2>
+          <span style="font-size: 13px; color: rgba(236,235,230,0.5);">1 about a class</span>
+        </div>
+        <div style="padding: 12px 0; border-bottom: 1px solid rgba(236,235,230,0.08);">
+          <div style="font-weight: 600;">Fall 2026 schedules and room assignments</div>
+          <div style="font-size: 13px; color: rgba(236,235,230,0.5);">Wilf Registrar · 31 Aug · <a href="#">Open</a></div>
+        </div>
+        <div style="padding: 12px 0; font-size: 13px; color: rgba(236,235,230,0.5);">9 other messages: newsletters, careers, admin</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 0 64px 22px 64px; font-size: 13px; color: rgba(236,235,230,0.35);">Rebuilt 02:41 · next run 01:00 · Canvas token good for 61 days</div>
+</div>
+</x-dc>
+</body>
+</html>

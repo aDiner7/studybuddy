@@ -1,0 +1,23 @@
+/* The connector page at /connector (connector.py): site.css and earn.css load first, and this adds
+   its sections. */
+.connector section:not(.hero){padding:0 0 96px}
+.connector .hero{padding-bottom:72px}
+.connector .apps{display:flex;gap:10px;justify-content:center;margin-top:26px;color:var(--dim);font-size:14px}
+.connector .apps span{padding:6px 14px;border:1px solid var(--line);border-radius:100px}
+.connector h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.1}
+.connector h2 span{color:var(--dim)}
+.connector .chat{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.connector .chat div{padding:18px 0;border-top:1px solid var(--line)}
+.connector .chat q{display:block;quotes:none;font-size:16px;color:var(--text)}
+.connector .chat p{margin:6px 0 0;color:var(--dim);font-size:14px;line-height:1.5}
+.connector .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+.connector .two h3{font-size:15px;font-weight:500;color:var(--dim);margin:0 0 4px}
+.connector .ticks{grid-template-columns:1fr;font-size:15px;color:var(--text)}
+.connector .quote{margin-top:36px;padding:22px 24px;border-left:2px solid var(--blue);background:var(--panel-2);border-radius:0 14px 14px 0;max-width:640px}
+.connector .quote small{display:block;color:var(--faint);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.connector .quote p{margin:0;color:var(--text);font-size:15px;line-height:1.5}
+.connector .steps{counter-reset:s;list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0}
+.connector .steps li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.connector .steps li::before{content:counter(s);color:var(--faint);font-variant-numeric:tabular-nums;width:14px}
+.connector .earn{margin-top:28px}
+@media (max-width:720px){.connector .chat,.connector .two{grid-template-columns:1fr}.connector .two{gap:28px}}

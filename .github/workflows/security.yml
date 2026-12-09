@@ -1,0 +1,25 @@
+# Anthropic's claude-code-security-review action: Claude reads a diff for
+# exploitable vulnerabilities. Needs a CLAUDE_API_KEY repository secret
+# (Claude API + Claude Code enabled).
+# It runs on the self-hosted studybuddy-ci runner, so it is manual only: a
+# pull_request trigger would run the PR's code next to this secret on a shared
+# host. Do not add pull_request or pull_request_target back, and do not check
+# out a PR head here. Which secret it gets, and whether it needs its own
+# isolated runner, is Ari's call. The action reads a pull_request event, so
+# this stays inert until that is redesigned.
+name: security review
+permissions:
+  contents: read
+on: workflow_dispatch
+jobs:
+  security:
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: anthropics/claude-code-security-review@0c6a49f1fa56a1d472575da86a94dbc1edb78eda  # main, 2026-09-11
+        with:
+          comment-pr: false
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+          exclude-directories: data,.venv,node_modules

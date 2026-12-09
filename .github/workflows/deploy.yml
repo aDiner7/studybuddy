@@ -1,0 +1,376 @@
+# Deploys the hosted product to Fly.io. Since 2026-11-01 (decision
+# 2026-11-01-every-master-merge-deploys-itself) this runs by itself on every
+# push to master — a landed train deploys with no hand on the keyboard — and
+# still on demand from the Actions tab (workflow_dispatch). The concurrency
+# group below serialises deploys so two never overlap; a running deploy is
+# never cancelled (cancel-in-progress: false).
+#
+# The app, its Postgres and every secret are already set by
+# scripts/hosted_deploy.sh from the author's machine; this only ships the code,
+# so `flyctl deploy` and the release command (the migration, from fly.toml) are
+# all it runs. It needs one repository secret, FLY_API_TOKEN (a deploy token
+# for the app: `fly tokens create deploy --app studybuddy-school`), and fails loudly
+# without it. It adds no paid API key and no other secret: the reviewer runs on
+# a subscription that cannot run here, so this gates on the review the train
+# already recorded instead of running a new one.
+#
+# It ports scripts/ship.py's gates, in order, before it deploys:
+#   1. the train's recorded review (results/TRAINN-REVIEW.md) must name the
+#      exact commit it reviewed on a `SHA: <40-hex>` line, that commit's tree
+#      must equal the deployed train head's tree save for results/ files (so
+#      the review covers the code that ships), and the file must end with
+#      exactly `SAFE TO SHIP`, as ship.py's reviewer verdict did;
+#   2. the commit's own CI (server-tests and the dependency audit) must be
+#      green for this exact sha;
+#   3. then `flyctl deploy --remote-only`;
+#   4. then /health must answer 200 and /mcp must answer the OAuth challenge
+#      (401 with a WWW-Authenticate carrying resource_metadata=), as ship.py
+#      checks.
+# If the deploy or the live check fails it rolls back to the image recorded
+# before the deploy and fails the job. A failed commit is never retried
+# automatically: push fires once per sha and nothing loops.
+name: deploy
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: deploy-studybuddy-school
+  cancel-in-progress: false
+jobs:
+  fly:
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APP: studybuddy-school
+    steps:
+      - name: Require the deploy token
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::FLY_API_TOKEN is not set. Create one with: fly tokens create deploy --app studybuddy-school, and add it as a repository secret."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          # Full history: the review gate diffs HEAD against its first parent
+          # (the review file rode in with this very commit) AND diffs the
+          # train head (HEAD^2) against the exact commit the review names, to
+          # prove the review covers the deployed code. The named commit is an
+          # ancestor of the train head, not of master's tip, so a shallow
+          # clone would not have it.
+          fetch-depth: 0
+      # Gate 1: the train's recorded review. A new review cannot run here
+      # (no subscription on Actions), so this trusts the one the train wrote.
+      # The newest train (highest N) is the one being deployed. The file must:
+      #   * have ridden in with this very commit (not a leftover from an
+      #     earlier deploy authorising a later, unreviewed one);
+      #   * name the exact commit it reviewed on a line `SHA: <40-hex>`;
+      #   * and that commit's tree must equal the deployed train head's tree
+      #     apart from results/ files — i.e. no src/, tests/, etc. path changed
+      #     after the review — so the review actually covers the shipped code;
+      #   * and end with exactly `SAFE TO SHIP`, ship.py's reviewer verdict.
+      # Review file format (what the whole-train reviewer writes):
+      #   a `SHA: <40-hex>` line giving the reviewed commit (the train head it
+      #   read), and a last non-empty line of exactly `SAFE TO SHIP`.
+      - name: Require a recorded SAFE TO SHIP review
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(results/TRAIN*-REVIEW.md)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No results/TRAINN-REVIEW.md in the tree; the train's review is not recorded, so not deploying."
+            exit 1
+          fi
+          review=""
+          best=-1
+          for f in "${files[@]}"; do
+            n=$(printf '%s' "$f" | sed -n 's#.*/TRAIN\([0-9][0-9]*\)-REVIEW\.md$#\1#p')
+            [ -z "$n" ] && continue
+            if [ "$n" -gt "$best" ]; then best=$n; review=$f; fi
+          done
+          if [ -z "$review" ]; then
+            echo "::error::Found results/TRAIN*-REVIEW.md but none named results/TRAINN-REVIEW.md with a train number."
+            exit 1
+          fi
+          echo "Review file: $review"
+          # The review must have ridden in with this commit, not be a leftover
+          # from an earlier deploy: a push that brings no fresh review of its
+          # own cannot pass on an old one. (First-parent diff = what this
+          # merge added to master.)
+          if git rev-parse -q --verify HEAD^ >/dev/null 2>&1; then
+            if ! git diff --name-only HEAD^ HEAD -- "$review" | grep -q .; then
+              echo "::error::$review was not introduced by the deployed commit; refusing a stale review."
+              exit 1
+            fi
+          fi
+          # The review must name the exact commit it covered, as a line
+          # `SHA: <40-hex>`. Without it the review cannot be tied to any code.
+          sha=$(grep -oiE '^[[:space:]]*SHA:[[:space:]]*[0-9a-f]{40}[[:space:]]*$' "$review" \
+                | grep -oiE '[0-9a-f]{40}' | head -1 || true)
+          if [ -z "$sha" ]; then
+            echo "::error::$review has no 'SHA: <40-hex>' line naming the reviewed commit; cannot prove the review covers the deployed code; not deploying."
+            exit 1
+          fi
+          echo "Reviewed commit: $sha"
+          # The deployed commit is a merge-train landing: HEAD^2 is the train
+          # head that shipped. The review must cover it. Without a second
+          # parent there is no train head to match the review against.
+          if ! git rev-parse -q --verify "HEAD^2" >/dev/null 2>&1; then
+            echo "::error::HEAD has no second parent (not a merge-train landing), so the recorded review cannot be matched to a train head; not deploying."
+            exit 1
+          fi
+          train_head=$(git rev-parse HEAD^2)
+          echo "Train head (HEAD^2): $train_head"
+          if ! git cat-file -e "${sha}^{commit}" >/dev/null 2>&1; then
+            echo "::error::The reviewed commit $sha named in $review is not in history; cannot prove the review covers the deployed code; not deploying."
+            exit 1
+          fi
+          # Every path that differs between the reviewed commit and the train
+          # head must be under results/ (the review file itself). Any other
+          # path means code changed after the review and would ship unreviewed.
+          unreviewed=$(git diff --no-renames --name-only "$sha" "$train_head" | grep -v '^results/' | grep . || true)
+          if [ -n "$unreviewed" ]; then
+            echo "::error::Non-results/ paths changed between the reviewed commit $sha and the train head $train_head, so the deployed code was not covered by $review:"
+            printf '%s\n' "$unreviewed" | sed 's/^/::error::  /'
+            exit 1
+          fi
+          # What ships is HEAD (the merge commit), not HEAD^2, so HEAD's tree
+          # must BE the reviewed train tree outside results/. The train flow
+          # merges master into the train before it lands, so a clean landing
+          # adds nothing to HEAD^2. Any other difference is a merge resolution
+          # no review saw: code in neither parent, or a reviewed train change
+          # silently dropped by taking master's side of a file. Refuse; merge
+          # master into the train, review that sha, and land again.
+          drift=$(git diff --no-renames --name-only HEAD^2 HEAD | grep -v '^results/' | grep . || true)
+          if [ -n "$drift" ]; then
+            echo "::error::The deployed tree differs from the reviewed train head outside results/ (an unreviewed merge resolution, or master not merged into the train first):"
+            printf '%s\n' "$drift" | sed 's/^/::error::  /'
+            exit 1
+          fi
+          # The train decision's verdict line: the review must say
+          # `VERDICT: PASS` and must not say `VERDICT: FAIL` anywhere.
+          if grep -qiE '^[[:space:]]*VERDICT:[[:space:]]*FAIL' "$review"; then
+            echo "::error::$review records VERDICT: FAIL; not deploying."
+            exit 1
+          fi
+          if ! grep -qE '^[[:space:]]*VERDICT:[[:space:]]*PASS[[:space:]]*$' "$review"; then
+            echo "::error::$review has no 'VERDICT: PASS' line (the merge-train review verdict); not deploying."
+            exit 1
+          fi
+          last=$(awk '{sub(/\r$/,"")} NF {line=$0} END {print line}' "$review" \
+                 | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+          echo "Last non-empty line: '$last'"
+          if [ "$last" != "SAFE TO SHIP" ]; then
+            echo "::error::$review does not end with exactly 'SAFE TO SHIP'; not deploying."
+            exit 1
+          fi
+      # Gate 2: the commit's own CI must be green. These are the workflows that
+      # run on a push to master; this waits for each to finish for this exact
+      # sha and refuses anything but success. GITHUB_TOKEN with actions:read is
+      # all it needs — no new secret.
+      - name: Require green CI on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          REQUIRED_WORKFLOWS: "server-tests.yml audit.yml"
+          DEADLINE_MINS: "45"
+        run: |
+          set -euo pipefail
+          end=$(( $(date +%s) + DEADLINE_MINS * 60 ))
+          for wf in $REQUIRED_WORKFLOWS; do
+            echo "Waiting for CI workflow $wf on $SHA ..."
+            while :; do
+              json=$(gh api -H "Accept: application/vnd.github+json" \
+                "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?head_sha=$SHA&event=push&branch=master&per_page=50")
+              status=$(printf '%s' "$json" | jq -r '[.workflow_runs[] | select(.event == "push" and .head_branch == "master")] | sort_by(.run_number) | last | .status // "missing"')
+              concl=$(printf '%s' "$json" | jq -r '[.workflow_runs[] | select(.event == "push" and .head_branch == "master")] | sort_by(.run_number) | last | .conclusion // ""')
+              if [ "$status" = "completed" ]; then
+                if [ "$concl" = "success" ]; then
+                  echo "  $wf: success"
+                  break
+                fi
+                echo "::error::CI workflow $wf concluded '$concl' on $SHA; not deploying."
+                exit 1
+              fi
+              if [ "$(date +%s)" -ge "$end" ]; then
+                echo "::error::Timed out after ${DEADLINE_MINS}m waiting for $wf on $SHA (status=$status)."
+                exit 1
+              fi
+              sleep 20
+            done
+          done
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      # Record the image to roll back to before touching production: the newest
+      # complete release's ImageRef, exactly as ship.py's rollback_image picks
+      # it. No complete release means no safe rollback, so no deploy.
+      - name: Record the current image for rollback
+        id: current
+        run: |
+          set -euo pipefail
+          releases=$(flyctl releases --app "$APP" --json)
+          image=$(printf '%s' "$releases" | jq -r '
+            [ .[] | select(.Status == "complete" and ((.ImageRef // "") != "")) ]
+            | sort_by(.Version) | last | .ImageRef // ""')
+          if [ -z "$image" ]; then
+            echo "::error::Could not read a complete release to roll back to, so not deploying."
+            exit 1
+          fi
+          version=$(printf '%s' "$releases" | jq -r '
+            [ .[] | select(.Status == "complete" and ((.ImageRef // "") != "")) ]
+            | sort_by(.Version) | last | .Version // ""')
+          echo "previous=$image" >> "$GITHUB_OUTPUT"
+          echo "Rollback image: $image (release v$version)"
+          # The config we are about to save is the app's *live* config, i.e. the
+          # config of the newest release of any status. If a newer release than
+          # the one we picked exists — a failed deploy, or a config-only change
+          # that reused this very image but altered processes/services/env and
+          # then failed — the live config belongs to that newer release, not to
+          # the complete release we roll back to, and image equality alone would
+          # not catch it (the image can be unchanged). So the complete release
+          # we picked must also be the newest release overall; otherwise the
+          # live config cannot be proven to pair with the rollback image and we
+          # refuse. A human re-runs via workflow_dispatch once the app is stable.
+          max_version=$(printf '%s' "$releases" | jq -r '[ .[] | .Version // 0 ] | max // 0')
+          if [ "$version" != "$max_version" ]; then
+            echo "::error::The newest complete release is v$version but the newest release is v$max_version; a newer release's config may be live, so it cannot be proven to pair with the rollback image. Not deploying."
+            exit 1
+          fi
+          # Capture the config that pairs with the rollback image, so a
+          # rollback redeploys the old image with its own config and never the
+          # failed change's fly.toml. `flyctl config save` writes the app's
+          # *live* config — the config of whatever release is active now, which
+          # is NOT necessarily the newest *complete* release we picked above: a
+          # failed or pending newer release leaves an older complete release as
+          # the rollback target while the live config can describe the newer,
+          # failed attempt. So before trusting the saved config we confirm,
+          # straight from the Fly Machines API, that the machines actually
+          # serving are all running the rollback image. If they are, the live
+          # config is the one paired with that image and is safe to save; if
+          # they run a different or mixed image, or the fleet cannot be read, we
+          # cannot prove the pairing and refuse — exactly as a missing rollback
+          # image blocks the deploy. A deploy whose rollback might restore the
+          # old image under the wrong config is the hazard this guards against.
+          # (ImageRef from `flyctl releases` and a machine's config.image are
+          # the same registry ref, e.g. registry.fly.io/APP:deployment-XXXX.)
+          machines=$(curl -s --connect-timeout 10 --max-time 30 \
+            -H "Authorization: Bearer $FLY_API_TOKEN" \
+            "https://api.machines.dev/v1/apps/$APP/machines") || {
+              echo "::error::Could not read the Fly Machines API to confirm the running image, so not deploying."
+              exit 1
+            }
+          if ! printf '%s' "$machines" | jq -e 'type == "array"' >/dev/null 2>&1; then
+            echo "::error::The Fly Machines API did not return a machine list, so the running image cannot be confirmed; not deploying."
+            exit 1
+          fi
+          started=$(printf '%s' "$machines" | jq -r \
+            '[ .[] | select(.state == "started") | .config.image // "" ] | map(select(. != "")) | unique[]?')
+          if [ -z "$started" ]; then
+            echo "::error::No started machine to confirm the running image against the rollback image $image, so not deploying."
+            exit 1
+          fi
+          mismatch=$(printf '%s\n' "$started" | grep -vxF "$image" || true)
+          if [ -n "$mismatch" ]; then
+            echo "::error::Started machines run image(s) other than the rollback image $image, so the live config would not pair with it; not deploying:"
+            printf '%s\n' "$mismatch" | sed 's/^/::error::  /'
+            exit 1
+          fi
+          cfg="$RUNNER_TEMP/rollback-fly.toml"
+          # `flyctl config save --config PATH` requires PATH to already exist and
+          # otherwise fails; with no --config it writes ./fly.toml in the cwd. So
+          # run the save in a fresh empty dir, confirm it produced a non-empty
+          # fly.toml, then move that into place at $cfg.
+          save_dir=$(mktemp -d "$RUNNER_TEMP/rollback-cfg.XXXXXX")
+          if ! ( cd "$save_dir" && flyctl config save --app "$APP" --yes ) \
+            || [ ! -s "$save_dir/fly.toml" ] \
+            || ! mv "$save_dir/fly.toml" "$cfg"; then
+            echo "::error::Could not save the running app config to roll back to, so not deploying."
+            exit 1
+          fi
+          # The reads above and this save are separate calls, and the Actions
+          # concurrency group serialises only this workflow — not a `fly deploy`
+          # run by hand outside Actions. Such a deploy racing this window could
+          # create a newer release and swing the live config to it while $image
+          # still names the older target, so the saved config would pair with
+          # the wrong image. Re-read the releases and refuse unless the newest
+          # is still the exact release we captured, so the pairing is proven to
+          # have held across the whole capture, not just at its start.
+          releases2=$(flyctl releases --app "$APP" --json)
+          max_version2=$(printf '%s' "$releases2" | jq -r '[ .[] | .Version // 0 ] | max // 0')
+          if [ "$max_version2" != "$version" ]; then
+            echo "::error::A newer release (v$max_version2) appeared while capturing the rollback config (expected newest v$version); the saved config may not pair with $image. Not deploying."
+            exit 1
+          fi
+          echo "rollback_config=$cfg" >> "$GITHUB_OUTPUT"
+          echo "Saved the running app config, confirmed paired with $image, for rollback."
+      # Deploy, then verify the live site, and roll back to the recorded image
+      # if the deploy or the verification fails. Rollback covers both because a
+      # failed or half-finished deploy may already have moved some machines.
+      - name: Deploy, verify, and roll back on failure
+        env:
+          PREV: ${{ steps.current.outputs.previous }}
+          ROLLBACK_CONFIG: ${{ steps.current.outputs.rollback_config }}
+          BASE: https://studybuddy-school.fly.dev
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          # Bounded timeouts so a server that accepts the connection but never
+          # answers fails the attempt instead of hanging the job past rollback.
+          verify() {
+            for i in $(seq 1 6); do
+              h=$(curl -s --connect-timeout 10 --max-time 20 -o /dev/null -w '%{http_code}' "$BASE/health" || echo 000)
+              hdr=$(curl -s --connect-timeout 10 --max-time 20 -D - -o /dev/null -X POST -H 'Content-Type: application/json' -d '{}' "$BASE/mcp" || true)
+              code=$(printf '%s' "$hdr" | awk 'NR==1 {print $2}')
+              wa=$(printf '%s' "$hdr" | tr -d '\r' | awk -F': ' 'tolower($1) == "www-authenticate" {print $2}')
+              if [ "$h" = "200" ] && [ "$code" = "401" ] && printf '%s' "$wa" | grep -q 'resource_metadata='; then
+                echo "verify ok: /health=200, /mcp=401 with the OAuth challenge"
+                return 0
+              fi
+              echo "verify attempt $i: /health=$h /mcp=$code www-authenticate='$wa'"
+              sleep 10
+            done
+            return 1
+          }
+          rollback() {
+            echo "::warning::$1; rolling back to $PREV"
+            # Redeploy the old image with the config it was running, captured
+            # from Fly before this deploy and required there, so a changed
+            # process/service definition in the failed commit cannot ship onto
+            # the old image.
+            # --skip-release-command: the failed deploy may already have applied a
+            # migration the old image does not know, and its `migrate` release
+            # command would then fail with "Can't locate revision" and block the
+            # rollback. The schema stays as the failed deploy left it (documented).
+            if flyctl deploy --app "$APP" --image "$PREV" --config "$ROLLBACK_CONFIG" --skip-release-command && verify; then
+              echo "::error::$1; rolled back to $PREV"
+            else
+              echo "::error::$1 AND THE ROLLBACK DID NOT RESTORE THE SITE: production may be down, act now"
+            fi
+            exit 1
+          }
+          # GitHub does not promise runs enter the concurrency group in push
+          # order, so an older master commit could deploy over a newer one. A
+          # push-triggered run deploys only while its sha is still master's tip;
+          # otherwise the newer commit's own run ships it. Nothing has touched
+          # production yet, so refusing here needs no rollback.
+          if [ "${EVENT:-}" = "push" ]; then
+            tip=$(git ls-remote origin refs/heads/master | awk '{print $1}')
+            if [ -z "$tip" ]; then
+              echo "::error::Could not read master's tip, so cannot prove $SHA is the newest commit; not deploying."
+              exit 1
+            fi
+            if [ "$tip" != "$SHA" ]; then
+              echo "::error::$SHA is no longer master's tip ($tip); a newer commit's run deploys instead. Not deploying a stale commit."
+              exit 1
+            fi
+          fi
+          if ! flyctl deploy --app "$APP" --remote-only; then
+            rollback "flyctl deploy failed"
+          fi
+          if ! verify; then
+            rollback "the live check failed after deploy"
+          fi
+          echo "Deployed $GITHUB_SHA and verified live."

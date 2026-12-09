@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Allow StudyBuddy to read Canvas</title>
+<link rel="stylesheet" href="popup.css">
+<body class="grant">
+  <header><span class="brand">StudyBuddy</span></header>
+  <div role="status" aria-live="polite">
+    <div id="state" class="state wait"><span class="dot" aria-hidden="true"></span><h1 id="title">Allow StudyBuddy to read Canvas?</h1></div>
+    <p id="lede" class="lede"></p>
+  </div>
+  <div class="foot">
+    <button type="button" class="btn primary" id="act" hidden>Allow</button>
+    <span class="note" id="note">Reads as you. Never your password.</span>
+  </div>
+  <script src="grant.js"></script>
+</body>
+</html>

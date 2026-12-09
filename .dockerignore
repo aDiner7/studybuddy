@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!requirements-server.txt
+!requirements-server.lock
+!src/
+!docker/warm-mock.tex
+!docker/warm-resume.tex
+!data/yu-no-class-days.json
+src/**/__pycache__

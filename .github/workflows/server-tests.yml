@@ -1,0 +1,38 @@
+# The hosted product's tests need Postgres binaries: tests/server/conftest.py
+# starts its own throwaway cluster from them.
+name: server-tests
+# A pull request's branch runs once, as the pull request, not a second time
+# as a push (decision 2026-10-02).
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  server:
+    env:
+      STUDYBUDDY_TEST_PG_BIN: /usr/lib/postgresql/16/bin
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # GitHub-hosted runners can install packages: provide the Postgres 16
+      # binaries the suite needs at the path STUDYBUDDY_TEST_PG_BIN names. The
+      # package also registers a default cluster; stop it — the tests start
+      # their own throwaway cluster and nothing should already hold the port.
+      - name: Install Postgres 16
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-16
+          sudo service postgresql stop || true
+      - name: Require the Postgres binaries
+        run: |
+          for b in initdb pg_ctl; do
+            test -x "$STUDYBUDDY_TEST_PG_BIN/$b" || {
+              echo "::error::$b not found at $STUDYBUDDY_TEST_PG_BIN; install postgresql-16 on the runner image."
+              exit 1
+            }
+          done
+      - run: python -m pip install --require-hashes -r requirements-server.lock
+      - run: python -m pytest -q tests/server

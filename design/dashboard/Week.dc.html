@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #faf9f6; color: #1c1b19; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+    a { color: #2a5bd7; text-decoration: none; } a:hover { color: #1e46ad; text-decoration: underline; }
+    h1, h2, h3, p { margin: 0; }
+    .hr { font-size: 12px; color: rgba(28,27,25,0.45); height: 56px; border-top: 1px solid rgba(28,27,25,0.08); padding-top: 4px; }
+    .col { position: relative; height: 672px; border-left: 1px solid rgba(28,27,25,0.08); }
+    .blk { position: absolute; left: 6px; right: 6px; border-radius: 6px; padding: 6px 10px; font-size: 13px; line-height: 1.3; border-left: 3px solid; overflow: hidden; }
+    .blk b { display: block; font-weight: 600; }
+    .blk span { display: block; color: rgba(28,27,25,0.6); }
+    .due { height: 40px; border-radius: 6px; padding: 5px 10px; font-size: 13px; line-height: 1.3; background: #fbe9e7; border-left: 3px solid #b3261e; color: #7a1a15; overflow: hidden; }
+    .due b { display: block; font-weight: 600; }
+    .study { position: absolute; left: 6px; right: 6px; border-radius: 6px; padding: 6px 10px; font-size: 13px; line-height: 1.3; border: 1px dashed rgba(28,27,25,0.3); color: rgba(28,27,25,0.65); }
+  </style>
+</helmet>
+<div style="width: 1440px; height: 900px; background: #faf9f6; display: flex; flex-direction: column;">
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 26px 64px 0 64px;">
+    <div style="display: flex; align-items: baseline; gap: 36px;">
+      <div style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em;">StudyBuddy</div>
+      <div style="display: flex; gap: 26px; font-size: 15px; color: rgba(28,27,25,0.55);">
+        <div>Today</div>
+        <div style="color: #1c1b19; font-weight: 600; border-bottom: 1.5px solid #1c1b19; padding-bottom: 2px;">Week</div>
+        <div>Assignments</div>
+        <div>Classes</div>
+        <div>Status</div>
+        <div>Settings</div>
+      </div>
+    </div>
+    <div style="font-size: 15px; color: rgba(28,27,25,0.55);">Sunday 6 September · Fall 2026</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding: 40px 64px 0 64px;">
+
+    <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 60px;">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; font-weight: 600;">All classes <span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.55); font-weight: 400;">21</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2a5bd7; flex: none;"></span>Economics<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">2</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2a8a5a; flex: none;"></span>First Year Writing<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">7</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #b8863b; flex: none;"></span>Hebrew<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">0</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #c2603a; flex: none;"></span>Prayer Seminar<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">3</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #c04c7a; flex: none;"></span>Jewish Thought<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">3</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3a8fa8; flex: none;"></span>Physical Universe<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">1</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #7a5cc4; flex: none;"></span>American Politics<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">1</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5a6b8c; flex: none;"></span>International Relations<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">2</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; color: rgba(28,27,25,0.7);"><span style="width: 7px; height: 7px; border-radius: 50%; background: #8a7a4a; flex: none;"></span>Parshat HaShavua<span style="margin-left: auto; font-size: 13px; color: rgba(28,27,25,0.45);">2</span></div>
+      <p style="font-size: 13px; color: rgba(28,27,25,0.45); margin-top: 24px; line-height: 1.45;">Red rows are deadlines. Dashed blocks are study time already on your calendar.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <div style="display: grid; grid-template-columns: 48px repeat(7, minmax(0, 1fr)); gap: 0; padding-bottom: 8px;">
+        <div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Sun</div><div style="font-size: 20px; font-weight: 600; color: #1c1b19;">6</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Mon</div><div style="font-size: 20px; font-weight: 600;">7</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Tue</div><div style="font-size: 20px; font-weight: 600;">8</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Wed</div><div style="font-size: 20px; font-weight: 600;">9</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Thu</div><div style="font-size: 20px; font-weight: 600;">10</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Fri</div><div style="font-size: 20px; font-weight: 600;">11</div></div>
+        <div style="padding: 0 8px;"><div style="font-size: 13px; color: rgba(28,27,25,0.55);">Sat</div><div style="font-size: 20px; font-weight: 600;">12</div></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 48px repeat(7, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid rgba(28,27,25,0.14); padding-bottom: 8px; margin-bottom: 0;">
+        <div style="font-size: 12px; color: rgba(28,27,25,0.45); padding-top: 6px;">due</div>
+        <div></div>
+        <div></div>
+        <div style="padding: 0 6px;"><div class="due"><b>Reading, 18:45</b>First Year Writing</div></div>
+        <div style="padding: 0 6px;"><div class="due"><b>Homework 1, 18:45</b>Economics</div></div>
+        <div></div>
+        <div style="padding: 0 6px;"><div class="due"><b>Response paper 1, 23:59</b>Jewish Thought</div></div>
+        <div></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 48px repeat(7, minmax(0, 1fr)); gap: 0;">
+        <div style="display: flex; flex-direction: column;">
+          <div class="hr" style="border-top: 0;">08</div><div class="hr">09</div><div class="hr">10</div><div class="hr">11</div><div class="hr">12</div><div class="hr">13</div><div class="hr">14</div><div class="hr">15</div><div class="hr">16</div><div class="hr">17</div><div class="hr">18</div><div class="hr">19</div>
+        </div>
+
+        <div class="col" style="background: rgba(42,91,215,0.04);"></div>
+        <div class="col"></div>
+
+        <div class="col">
+          <div class="blk" style="top: 56px; height: 50px; background: #f0e6d8; border-color: #c2603a;"><b>Prayer Seminar</b><span>F301</span></div>
+          <div class="blk" style="top: 112px; height: 50px; background: #f3e0e6; border-color: #c04c7a;"><b>Jewish Thought</b><span>F306</span></div>
+          <div class="blk" style="top: 168px; height: 50px; background: #ede8da; border-color: #8a7a4a;"><b>Parshat HaShavua</b><span>F311</span></div>
+          <div class="blk" style="top: 392px; height: 50px; background: #e3e6ec; border-color: #5a6b8c;"><b>International Relations</b><span>G517</span></div>
+          <div class="blk" style="top: 602px; height: 50px; background: #dff0e6; border-color: #2a8a5a;"><b>First Year Writing</b><span>F211</span></div>
+          <div class="study" style="top: 672px; height: 50px;"><b style="font-weight: 600; display: block;">Study · Writing</b>1 h</div>
+        </div>
+
+        <div class="col">
+          <div class="blk" style="top: 56px; height: 50px; background: #f0e6d8; border-color: #c2603a;"><b>Prayer Seminar</b><span>F301</span></div>
+          <div class="blk" style="top: 112px; height: 106px; background: #f3e0e6; border-color: #c04c7a;"><b>Jewish Thought</b><span>F306 · two blocks</span></div>
+          <div class="blk" style="top: 392px; height: 50px; background: #e8e2f2; border-color: #7a5cc4;"><b>American Politics</b><span>G519</span></div>
+          <div class="blk" style="top: 476px; height: 50px; background: #dcecf1; border-color: #3a8fa8;"><b>Physical Universe</b><span>B203</span></div>
+          <div class="blk" style="top: 602px; height: 50px; background: #dfe6f7; border-color: #2a5bd7;"><b>Economics</b><span>B807</span></div>
+        </div>
+
+        <div class="col">
+          <div class="blk" style="top: 56px; height: 50px; background: #f0e6d8; border-color: #c2603a;"><b>Prayer Seminar</b><span>F301</span></div>
+          <div class="blk" style="top: 112px; height: 50px; background: #f3e0e6; border-color: #c04c7a;"><b>Jewish Thought</b><span>F306</span></div>
+          <div class="blk" style="top: 168px; height: 50px; background: #ede8da; border-color: #8a7a4a;"><b>Parshat HaShavua</b><span>F311</span></div>
+          <div class="blk" style="top: 392px; height: 50px; background: #e3e6ec; border-color: #5a6b8c;"><b>International Relations</b><span>G517</span></div>
+          <div class="blk" style="top: 602px; height: 50px; background: #dff0e6; border-color: #2a8a5a;"><b>First Year Writing</b><span>F211</span></div>
+        </div>
+
+        <div class="col">
+          <div class="blk" style="top: 56px; height: 50px; background: #dfe6f7; border-color: #2a5bd7;"><b>Economics</b><span>B807</span></div>
+          <div class="study" style="top: 224px; height: 78px;"><b style="font-weight: 600; display: block;">Study · Economics</b>1 h 30</div>
+        </div>
+
+        <div class="col" style="background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(28,27,25,0.04) 6px 7px);"><div style="position: absolute; top: 12px; left: 10px; font-size: 13px; color: rgba(28,27,25,0.45);">Shabbat</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

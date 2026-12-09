@@ -1,0 +1,57 @@
+% Warms Tectonic's cache with everything a mock paper may load (src/studybuddy_server/tools.py MOCK_PACKAGES and
+% MOCK_TIKZ): the confined compile has no network, so a file not fetched here is not there. Built at 10, 11 and
+% 12pt by the Dockerfile. Exercise what papers use, since Tectonic fetches file by file.
+\documentclass[11pt,addpoints]{exam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,multicol,siunitx,graphicx}
+\usepackage[table,dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\usepgfplotslibrary{fillbetween}
+\pagestyle{headandfoot}
+\firstpageheader{ECO-1010}{\textbf{Exam 2 --- Mock Paper}}{November 18, 2026}
+\runningheader{ECO-1010}{Mock Paper}{\thepage}
+\cfoot{Page \thepage\ of \numpages}
+\printanswers
+\begin{document}
+\begin{center}{\Large\bfseries Mock Paper}\\[2pt]{\large Principles} \textit{italic} \textsc{Caps} \texttt{mono} \small small \footnotesize foot \normalsize\end{center}
+% Every size and face a paper may set, in text and in maths: each is its own font file.
+{\tiny a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\scriptsize a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\footnotesize a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\small a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\normalsize a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\large a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\Large a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\LARGE a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\huge a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+{\Huge a \textbf{b} \textit{c} \textbf{\textit{d}} \textsl{e} \textsc{f} \texttt{g} \textbf{\texttt{h}} $x_{y_z}^{\frac{1}{2}} \tfrac{1}{2} \dfrac{a}{b} \mathbf{v} \mathrm{T} \mathbb{R} \mathcal{C} \boldsymbol{\alpha}$}\par
+\section*{Part A --- Multiple choice}
+\begin{questions}
+\question[2] $E = \frac{\Delta Q / \bar{Q}}{\Delta P / \bar{P}} \approx 1.80$, $\sqrt{x^2} \leq \sum_{i=1}^{n} \alpha_i \times \beta \div \gamma$, $Q_1 \geq P_0 \neq \pi \cdot \infty$, $\mathbb{R}$, $\varepsilon$, $\$5$, 50\%.
+\begin{choices}\choice one \CorrectChoice two\end{choices}
+\begin{checkboxes}\choice a\end{checkboxes}
+\question Parts:
+\begin{parts}\part[3] first \begin{subparts}\subpart sub\end{subparts}\end{parts}
+\begin{solution}Worked: \begin{align*} TR &= P \times Q \\ &= \num{1200} \end{align*} \qty{5}{\percent} \SI{3}{\metre}\end{solution}
+\end{questions}
+\begin{multicols}{2} left \columnbreak right \end{multicols}
+\begin{tabular}{>{\raggedright}p{2cm}rl}\rowcolor{gray!20}\toprule Q & TC & MC\\\midrule 1 & 10 & 4\\\bottomrule\end{tabular}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[width=8cm,height=6cm,xlabel={Quantity},ylabel={Price (\$)},xmin=0,xmax=12,ymin=0,ymax=12,axis lines=left,grid=major,legend pos=north east,xtick={0,2,...,12}]
+\addplot[name path=D,thick,domain=0:10,samples=50]{10-x} node[pos=0.95,above]{$D$};
+\addplot[name path=S,thick,dashed,domain=0:10]{1+x} node[pos=0.95,above]{$S$};
+\addplot[gray!40,fill opacity=0.5] fill between[of=D and S,soft clip={domain=0:4.5}];
+\addplot[only marks,mark=*] coordinates {(4.5,5.5)};
+\addplot[pattern=north east lines,draw=none] coordinates {(3,7) (4.5,5.5) (3,4)} -- cycle;
+\addplot[thick,smooth,domain=1:10]{8/x+0.5*x};
+\legend{D,S}
+\end{axis}
+\draw[->,ForestGreen] (0,0) -- (0,1); \draw[NavyBlue] (0,0) -- (1,0); \draw[->,red] (0,0) -- (1,1) node[right]{A};
+\node (a) at (2,-1) {a}; \node[right=of a] (b) {b}; \draw[->] (a) -- (b);
+\draw[decorate,decoration={brace,amplitude=5pt}] (0,-2) -- ($(0,-2)+(2,0)$) node[midway,above=6pt]{brace};
+\end{tikzpicture}\\ Figure 1
+\end{center}
+\end{document}

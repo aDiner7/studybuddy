@@ -1,0 +1,26 @@
+# The local build ran on a Mac and on Windows (decision 2026-09-07) and was
+# retired on 2026-10-01. This used to be a macOS and Windows matrix, the only
+# place the Windows branches executed. StudyBuddy runs on self-hosted Linux runners
+# only, so that coverage is gone. It runs on demand only (decision
+# 2026-10-02). It runs the tests that a fresh clone can run: the full suite
+# needs a student's data/ and is run in place by the author.
+name: tests
+on: workflow_dispatch
+jobs:
+  linux:
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: >
+          python -m pytest -q
+          tests/test_platform.py
+          tests/test_install_schedule.py
+          tests/test_sweep_lock.py
+          tests/test_latex.py
+          tests/test_mermaid_fit.py
+          tests/test_grading.py
+          tests/test_watch.py

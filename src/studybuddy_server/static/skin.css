@@ -1,0 +1,136 @@
+/* The sign-up flow wears the landing page (Ari, 2026-10-08; white since 2026-11-09, as the landing page has been
+   since 2026-11-08): sign up, setup on the site, the consent screen, the handover and the signed-in page. White,
+   the landing page's ink, Bricolage Grotesque headings over Geist, black pill buttons, white cards on a hairline
+   with a soft shadow. Loaded only on those pages (app.py _page(skin=True)), and never on setup drawn inside
+   Claude, which keeps the app's look. The colours and fonts are landing.css's (test_site_skin.py).
+   :root, not html: the skin forces a theme, and html[data-skin=site] lost to studybuddy.css's :root[data-theme=...],
+   so the colour tokens here did not apply (2026-10-08, test_a11y.py). */
+@font-face{font-family:"Bricolage Grotesque";src:url("landing-bricolage.woff2?v=85f55a58a31e") format("woff2");font-weight:500 800;font-stretch:100%;font-display:swap}
+@font-face{font-family:"Geist";src:url("landing-geist.woff2?v=9b6f5ff45b27") format("woff2");font-weight:400 600;font-display:swap}
+:root[data-skin=site]{
+  --ground:#fff; --ink:#0B1220; --dim:rgba(11,18,32,.72); --faint:rgba(11,18,32,.64);
+  --hairline:rgba(11,18,32,.08); --rule:rgba(11,18,32,.14); --wash:#F7F8FA; --wash2:#F1F3F6;
+  --accent:#0A5BD3; --accent-ink:#0A5BD3; --red:#B42318;
+  --sheet:#fff; --sheet-edge:rgba(11,18,32,.08); --sheet-hi:#fff;
+  --sheet-shadow:0 0 0 1px rgba(11,18,32,.08),0 30px 60px -36px rgba(11,18,32,.35);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --serif:var(--display);
+  background:#fff;color-scheme:light}
+html[data-skin=site] body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+/* Type: the landing page's Bricolage at 700, tight, for the brand and every heading. */
+html[data-skin=site] .brand{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.03em;color:var(--ink)}
+html[data-skin=site] main.page .wizard .step.now h2,
+html[data-skin=site] .page .connect h1{font-family:var(--display);font-weight:700;font-size:2.5rem;line-height:1.06;letter-spacing:-.04em;color:var(--ink)}
+html[data-skin=site] .wizard .shead h1,html[data-skin=site] .wizard .step h2{font-family:var(--display);letter-spacing:-.02em}
+html[data-skin=site] .setup .now .body p,html[data-skin=site] .connect .lede{color:var(--dim)}
+
+/* The sheet: the landing page's card, white on a hairline with a soft shadow. */
+html[data-skin=site] .wizard .step.now{border-radius:20px;border:0;box-shadow:var(--sheet-shadow)}
+html[data-skin=site] .wizard>section{max-width:47.5rem}
+
+/* "Step n of N" as the landing page's tag: a blue dot and quiet words. */
+html[data-skin=site] .wizard .shead{justify-content:center;margin-bottom:18px}
+html[data-skin=site] .wizard .shead span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:100px;
+  border:1px solid var(--hairline);background:var(--wash);font-size:13px;font-weight:500;color:var(--faint)}
+html[data-skin=site] .wizard .shead span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+html[data-skin=site] .wizard .shead span:empty{display:none}
+
+/* Buttons: black pills with white words, as the landing page's; the rest outlined in ink. */
+html[data-skin=site] .setup .primary,html[data-skin=site] .setup a.btn.primary,html[data-skin=site] .connect .btn.primary,
+html[data-skin=site] .connect a.btn-primary,html[data-skin=site] .wizard .primary{background:#0a0a0a;border-color:#0a0a0a;color:#fff;border-radius:999px;font-weight:600}
+html[data-skin=site] .setup .primary:hover,html[data-skin=site] .setup a.btn.primary:hover,html[data-skin=site] .connect .btn.primary:hover,
+html[data-skin=site] .wizard .primary:hover{background:#262626;border-color:#262626}
+html[data-skin=site] .setup a.btn,html[data-skin=site] .setup button,html[data-skin=site] .connect button,
+html[data-skin=site] .connect .btn{border-radius:999px}
+/* Every pill in the flow looked alike and students missed the button (Ari, 2026-10-12): the black one
+   wears a faint ring, lifts on hover and gives on a press; a link that opens a tab says so. */
+html[data-skin=site] .setup .primary,html[data-skin=site] .connect .btn.primary,html[data-skin=site] .connect a.btn-primary,
+html[data-skin=site] .connect button.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;
+  box-shadow:0 0 0 4px rgba(10,10,10,.08);transition:transform 150ms ease-out}
+html[data-skin=site] .setup .copybtn.primary{display:inline-block;box-shadow:none}
+html[data-skin=site] .setup a.btn[target=_blank]::after{content:"\2197";font-size:1.1em;line-height:1}
+html[data-skin=site] .setup a.btn[target=_blank]{display:inline-flex;align-items:center;gap:10px}
+/* The Canvas settings button: the one thing to press on the Canvas step, in the accent (Ari, 2026-11-24). */
+html[data-skin=site] .setup a.btn.primary.go{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;padding:12px 22px;font-size:1rem}
+html[data-skin=site] .setup a.btn.primary.go:hover{background:color-mix(in srgb,var(--accent-ink) 86%,#000);border-color:color-mix(in srgb,var(--accent-ink) 86%,#000)}
+/* The outlined ones: the landing page's ghost button, an ink ring on white. */
+html[data-skin=site] .setup a.btn:not(.primary),html[data-skin=site] .setup button:not(.primary){background:#fff;border-color:rgba(10,10,10,.22);color:var(--ink)}
+html[data-skin=site] .setup a.btn:not(.primary):hover,html[data-skin=site] .setup button:not(.primary):hover{border-color:#0a0a0a}
+/* The first ready item's button stays filled, as the app draws it, and wears the same ring. */
+html[data-skin=site] .wizard .ready li.first a.btn,html[data-skin=site] .wizard .ready li.first a.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--ground);box-shadow:0 0 0 4px rgba(10,10,10,.08)}
+html[data-skin=site] .setup button.primary:not(.copybtn)::after{content:"\2192";font-size:1.1em;line-height:1}
+@media (prefers-reduced-motion:no-preference){
+  html[data-skin=site] .setup .primary:hover,html[data-skin=site] .connect .primary:hover,
+  html[data-skin=site] .connect .btn-primary:hover{transform:translateY(-1px)}
+  html[data-skin=site] .setup .primary:active,html[data-skin=site] .connect .primary:active,
+  html[data-skin=site] .connect .btn-primary:active{transform:scale(.97)}
+}
+/* The clip's Play/Pause sits quiet on the video, so it is not mistaken for the step's button. */
+html[data-skin=site] .wizard .clipctl{background:rgba(255,255,255,.9);border-color:var(--rule);color:var(--ink);box-shadow:none;padding:6px 12px;font-weight:500}
+
+/* Fields: the landing page's light panel on a hairline. */
+html[data-skin=site] .setup .tokenform input,html[data-skin=site] .wizard .questions input[name=agent_name],
+html[data-skin=site] .wizard .questions input[name=instagram],html[data-skin=site] .setup .pick select,
+html[data-skin=site] .setup .copy{background:var(--wash);border-color:var(--rule);color:var(--ink)}
+html[data-skin=site] .setup .tokenform input,html[data-skin=site] .setup .copy{border-radius:999px}
+html[data-skin=site] .setup .copy{padding:6px 6px 6px 18px;align-items:center}
+html[data-skin=site] .setup .copy pre,html[data-skin=site] .setup .copy code{color:var(--ink)}
+/* A prompt runs to two lines and more: a rounded box, not a pill. */
+html[data-skin=site] .setup .copy:has(pre){border-radius:16px;padding:12px 8px 12px 18px}
+
+/* The Instagram follow on Meet Finn, drawn as a landing page card. */
+html[data-skin=site] .wizard .questions fieldset.follow{border-radius:14px;padding:22px 24px;margin-bottom:24px;
+  background:var(--wash);border:1px solid var(--hairline)}
+html[data-skin=site] .wizard .questions fieldset.follow legend{float:left;width:100%;margin-bottom:10px}
+html[data-skin=site] .wizard .questions .follow .igwarn{color:var(--ink)}
+
+/* Study-time tiles and the chosen one. */
+html[data-skin=site] .wizard .choice{background:var(--wash);border-color:var(--rule)}
+html[data-skin=site] .wizard .choice:has(input:checked){box-shadow:0 0 0 1px #0a0a0a;background:#fff}
+
+/* The progress line: done steps as black marks. */
+html[data-skin=site] .wizard .progress .done .pm{background:#0a0a0a;border-color:#0a0a0a}
+html[data-skin=site] .wizard .progress .done .pm::before{border-color:#fff}
+html[data-skin=site] .wizard .progress .now .pm{border-color:#0a0a0a;color:#0a0a0a}
+
+html[data-skin=site] .setup .foot,html[data-skin=site] .connect .foot{color:var(--faint)}
+
+/* The signed-in page: the account as rows on hairlines under the one button; Delete in red. */
+html[data-skin=site] .connect .acct{margin-top:28px;display:flex;flex-direction:column}
+html[data-skin=site] .connect .arow,html[data-skin=site] .connect .delacct{border-top:1px solid var(--hairline);padding:14px 0}
+html[data-skin=site] .connect .arow{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.9375rem}
+html[data-skin=site] .connect .arow form{margin:0}
+html[data-skin=site] .connect .delacct{margin:0}
+html[data-skin=site] .connect .delacct summary.danger{color:var(--red);border:1px solid rgba(180,35,24,.35);background:transparent}
+
+/* Connect on the consent screen is the page's one black pill, as everywhere in the flow. */
+html[data-skin=site] .connect button.primary{background:#0a0a0a;border-color:#0a0a0a;color:#fff;border-radius:999px;font-weight:600}
+
+
+/* The account, not the work (decision 2026-11-09): the member card, the link, the people, Is StudyBuddy working. */
+html[data-skin=site] .account h2{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:36px 0 10px}
+html[data-skin=site] .account .acard{margin-top:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;min-height:150px;
+  padding:24px 26px;border-radius:20px;background:#0a0a0a;color:#fff;box-shadow:var(--sheet-shadow)}
+html[data-skin=site] .account .acard .tag{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.64)}
+html[data-skin=site] .account .acard .no{font-family:var(--display);font-size:3.2rem;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:10px}
+html[data-skin=site] .account .acard .who{font-size:.85rem;color:rgba(255,255,255,.72)}
+html[data-skin=site] .account .acard .who b{display:block;color:#fff;font-weight:500;font-size:1rem}
+html[data-skin=site] .account .copy{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:999px;padding:6px 6px 6px 18px;background:#fff}
+html[data-skin=site] .account .copy code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-skin=site] .account .copy:has(pre){border-radius:18px;padding:12px 8px 12px 18px}
+html[data-skin=site] .account .copy pre{flex:1;margin:0;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-skin=site] .account .note{color:var(--dim);font-size:.875rem;margin:10px 4px 0}
+html[data-skin=site] .account .count{display:flex;gap:28px;margin:4px 0 12px;font-size:.85rem;color:var(--dim)}
+html[data-skin=site] .account .count b{display:block;font-size:1.75rem;font-weight:500;color:var(--ink)}
+html[data-skin=site] .account .rows{list-style:none;margin:0;padding:0}
+html[data-skin=site] .account .rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--hairline)}
+html[data-skin=site] .account .rows .sub{color:var(--dim);font-size:.875rem}
+html[data-skin=site] .account .chip{font-size:.75rem;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--wash2);color:var(--dim);white-space:nowrap}
+html[data-skin=site] .account .chip.paying{background:#E6F4EA;color:#137333}
+html[data-skin=site] .account .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:1px;background:rgba(11,18,32,.3)}
+html[data-skin=site] .account .dot.ok{background:#1E8E3E}
+html[data-skin=site] .account .dot.warn{background:#B06000}
+html[data-skin=site] .account .rows .btn{border-radius:999px;white-space:nowrap}
+html[data-skin=site] .account .acct{margin-top:0}
+html[data-skin=site] .account .arow button{white-space:nowrap}

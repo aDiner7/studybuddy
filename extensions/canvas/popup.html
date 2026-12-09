@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>StudyBuddy for Canvas</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+  <header><span class="brand">StudyBuddy</span><a id="open" href="https://app.studybuddy.example/" target="_blank">Open StudyBuddy</a></header>
+  <div role="status" aria-live="polite">
+    <div id="state" class="state"><span class="dot" aria-hidden="true"></span><h1 id="title">StudyBuddy for Canvas</h1></div>
+    <p id="lede" class="lede"></p>
+  </div>
+  <div id="progress" class="progress" hidden>
+    <div id="bar" class="bar" role="progressbar" aria-label="Reading your Canvas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div>
+    <p id="stepText" class="step" aria-live="polite"></p>
+  </div>
+  <div id="rows" class="rows" hidden>
+    <div class="row" id="baseRow"><span>Canvas</span><span class="val"><span id="base"></span><button type="button" class="link" id="change">Change</button></span></div>
+    <form class="edit" id="edit" hidden>
+      <input id="baseInput" type="url" placeholder="https://yourschool.instructure.com" aria-label="Your school's Canvas address" required>
+      <button class="btn" type="submit">Save</button>
+    </form>
+    <div class="row" id="extraRow" hidden><span id="extraLabel"></span><span class="val" id="extra"></span></div>
+  </div>
+  <div class="grow"></div>
+  <div class="foot">
+    <button type="button" class="btn" id="act" hidden></button>
+    <span class="note" id="note">Reads as you. Never your password.</span>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

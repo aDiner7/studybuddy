@@ -1,0 +1,106 @@
+View Registration Information
+Look up a Schedule
+Active Registrations
+Class Schedule
+Term:
+Fall 2026
+Title
+
+Details
+
+Hours
+
+CRN
+
+Schedule Type
+
+Grade Mode
+
+Level
+
+Part Of Term
+
+Study Path
+
+Date
+
+Status
+
+Message
+
+Intro to Widgets WDG 1010, 201 3 90001 Lecture Standard Letter Undergraduate UM Yeshiva College Full Term None 05/06/2026 Registered **Web Registered**05/06/2026
+Hebrew Language and Literature HES 1040, JS2 2.5 90002 Lecture Standard Letter Undergraduate JSS Full Session None 05/06/2026 Registered **Web Registered**05/06/2026
+Principles of Economics ECO 1010, 311 0 90003 Lecture Standard Letter Undergraduate UM Yeshiva College Full Term None 09/01/2026 Waitlisted Wait List09/01/2026
+Principles of Economics ECO 1010, 261 3 90004 Lecture Standard Letter Undergraduate UM Yeshiva College Full Term None 09/01/2026 Registered **Web Registered**09/01/2026
+Records: 4
+Total Hours | Registered: 8.5 | Billing: 8.5 | CEU: 0 | Min: 0 | Max: 17.5
+
+Schedule
+Schedule Details
+Class Schedule for Fall 2026
+Intro to Widgets | Widget Studies (UM) 1010 Section 201 | Class Begin: 08/31/2026 | Class End: 01/05/2027
+
+Registered
+Message: **Web Registered** | Hours: 3 | Level: Undergraduate | Campus: Wilf | Schedule Type: Lecture | Instructional Method: Face to Face | Grade Mode: Standard Letter | Waitlist Position: 0
+08/31/2026 -- 01/05/2027
+Monday,Wednesday
+S
+M
+T
+W
+T
+F
+S
+03:00 PM - 04:15 PM Type: Class Location: Wilf Building: Glueck Center Room: G519
+
+Instructor: Example, Pat Q. (Primary)
+Second, Sam
+CRN: 90001
+Hebrew Language and Literature | Hebrew Studies 1040 Section JS2 | Class Begin: 08/31/2026 | Class End: 01/05/2027
+
+Registered
+08/31/2026 -- 01/05/2027
+None
+S
+M
+T
+W
+T
+F
+S
+- Type: Class Location: None Building: None Room: None
+
+No specified Instructor
+CRN: 90002
+Principles of Economics | Economics (UM) 1010 Section 311 | Class Begin: 08/31/2026 | Class End: 01/05/2027
+
+Waitlisted
+08/31/2026 -- 01/05/2027
+Tuesday,Thursday
+S
+M
+T
+W
+T
+F
+S
+01:30 PM - 02:45 PM Type: Class Location: Wilf Building: Belfer Hall Room: B430
+
+Instructor: Third, Terry (Primary)
+CRN: 90003
+Principles of Economics | Economics (UM) 1010 Section 261 | Class Begin: 08/31/2026 | Class End: 01/05/2027
+
+Registered
+08/31/2026 -- 01/05/2027
+Monday,Wednesday
+S
+M
+T
+W
+T
+F
+S
+06:45 PM - 08:00 PM Type: Class Location: Wilf Building: Belfer Hall Room: B807
+
+Instructor: Fourth, Frankie (Primary)
+CRN: 90004

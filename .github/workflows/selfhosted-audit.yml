@@ -1,0 +1,36 @@
+# Dependency audit on a self-hosted runner. Dispatch only. Same check as
+# audit.yml (pip-audit against the hashed lock) without ubuntu-latest.
+name: selfhosted-audit
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: selfhosted-audit-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  pip-audit:
+    runs-on: [self-hosted, Linux, X64, studybuddy-ci]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pip-audit from the hashed CI lock into a fresh venv
+        run: |
+          python3.12 -m venv --clear "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --require-hashes -r requirements-ci.lock
+      # PYSEC-2026-3740 (GHSA-8mgp-746c-j5xp, CVE-2026-81726) has no fixed nltk
+      # release. It is a path-traversal in nltk's model-artifact APIs
+      # (TransitionParser, AveragedPerceptron, PerceptronTagger, maxent) that
+      # only bites when an app enables nltk pathsec and lets untrusted input
+      # choose model import/export paths. StudyBuddy uses nltk only for the WordNet
+      # corpus and nltk.wsd.lesk (studybuddy.rewrite) -- none of
+      # those APIs, no pathsec, no caller-controlled paths -- so it does not
+      # apply. Drop this ignore when an nltk fix ships and the pin can move.
+      - name: Audit the hashed lock
+        run: >
+          "$RUNNER_TEMP/venv/bin/pip-audit" -r requirements-server.lock
+          --require-hashes --disable-pip --ignore-vuln PYSEC-2026-3740

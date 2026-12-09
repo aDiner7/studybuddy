@@ -1,0 +1,27 @@
+requests>=2.32
+pydantic>=2.9
+python-dotenv>=1.0
+# The licence check signs with Ed25519.
+cryptography>=42
+# 6.21.1 clears the 2026-11 batch of pypdf parser CVEs (CVE-2026-113786..95).
+# 6.21.4 clears the remaining pip-audit finding on the pypdf parser.
+pypdf>=6.21.4
+anthropic>=0.40
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+pytest>=8.3
+pymupdf>=1.24
+# Windows ships no IANA time zone database; ZoneInfo needs this there.
+tzdata
+# Spreadsheet homework. Writes live formulas, which is what gets marked --
+# openpyxl does not COMPUTE them, and does not need to: Excel and Google
+# Sheets both evaluate on open, and the grader opens the file.
+openpyxl>=3.1
+# Workbook XML arrives from whichever instructor built the template, at
+# whichever school. stdlib ElementTree expands external entities and
+# nested entity bombs by default; this refuses both.
+defusedxml>=0.7
+# studybuddy.rewrite --synonyms reads WordNet; download it once with
+# python -m nltk.downloader wordnet
+# 3.10.4 clears PYSEC-2026-3740.
+nltk>=3.10.4
